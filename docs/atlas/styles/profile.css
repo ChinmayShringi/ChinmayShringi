@@ -33,6 +33,7 @@ h3 { margin: 1.45rem 0 0.65rem; font-size: 1.13rem; }
 main > :first-child { margin-top: 0; }
 img { max-width: 100%; object-fit: contain; vertical-align: middle; }
 img[height] { height: auto; max-height: 180px; }
+img:is([src*="/card-"], [src*="/contact-"]) { margin-block: 0.2rem; }
 p, ul, ol, pre, table, blockquote, details { margin-block: 0.85rem; }
 li + li { margin-top: 0.4rem; }
 ul, ol { padding-left: 1.5rem; }
