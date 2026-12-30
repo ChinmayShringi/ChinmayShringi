@@ -78,12 +78,6 @@ const chinmay = {
 <!-- public-contributions:start -->
 ## Open-source contributions
 
-<!-- contributed-repositories:start -->
-Projects I have sent pull requests to, with <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3AChinmayShringi+-user%3AChinmayShringi"><b>192 merged</b></a> as of December 30, 2026.
-<br>Hover over a repository to see what I worked on, or click it to open the pull requests.
-
-### 🏢 Companies
-
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Agoogle%20org%3Aangular%20org%3AChromeDevTools%20org%3Acloudspannerecosystem%20org%3Adart-lang%20org%3Afirebase%20org%3Agolang%20org%3Agoogle-ai-edge%20org%3Agoogle-deepmind%20org%3Agoogleads%20org%3Agoogleapis%20org%3AGoogleChrome%20org%3AGoogleChromeLabs%20org%3AGoogleCloudPlatform%20org%3AKaggle" title="Google, 51 repositories"><img src="./docs/assets/banner-google.svg" width="100%" height="56" alt="Google, 51 repositories"></a>
 
 <a href="https://github.com/google/agentmesh/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/agentmesh&#10;&#10;• fix(llmgateway): report a forced OpenAI tool call as tool use"><code>agentmesh</code></a>
