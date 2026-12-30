@@ -126,13 +126,20 @@ def attribute(lines):
     return "&#10;".join(escape(line.replace(chr(0x2014), "-")) for line in lines)
 
 
+def wrappable(label):
+    """Let a long name break before a capital letter or after a slash or dot, as on a phone screen."""
+    if max(map(len, label.split("-"))) <= 14:
+        return escape(label)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[/.])", "&#8203;", escape(label))
+
+
 def chip(repository, titles):
     short = repository.split("/")[1]
     label = repository if short in GENERIC_NAMES else short
     more = [f"and {len(titles) - TOOLTIP_TITLES} more"] if len(titles) > TOOLTIP_TITLES else []
     hint = attribute([repository, "", *("• " + title for title in titles[:TOOLTIP_TITLES]), *more])
     url = f"https://github.com/{repository}/pulls?q=is%3Apr+author%3A{ACCOUNT}"
-    return label.lower(), f'<a href="{url}" title="{hint}"><code>{escape(label)}</code></a>'
+    return label.lower(), f'<a href="{url}" title="{hint}"><code>{wrappable(label)}</code></a>'
 
 
 def chips(repositories):

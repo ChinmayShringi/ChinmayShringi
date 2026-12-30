@@ -313,7 +313,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3AOneBusAway" title="OneBusAway: 3 repositories"><img src="./docs/assets/logo-onebusaway.svg" width="72" alt="OneBusAway logo"></a>
 <br><b>OneBusAway</b><br>
 <a href="https://github.com/OneBusAway/go-gtfs/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/go-gtfs&#10;&#10;• Keep booking rules with unusable notice durations&#10;• Document that invalid booking durations are cleared&#10;• Compare the remaining trip and stop time fields in diff-static&#10;and 1 more"><code>go-gtfs</code></a>
-<a href="https://github.com/OneBusAway/sidecar/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/sidecar&#10;&#10;• Save alert translate&#x27;s header and description together&#10;• Cover late gateway probes and failed audience counts&#10;• Cover delivery exports, fractional since and alert copies in storetest"><code>OneBusAway/sidecar</code></a>
+<a href="https://github.com/OneBusAway/sidecar/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/sidecar&#10;&#10;• Save alert translate&#x27;s header and description together&#10;• Cover late gateway probes and failed audience counts&#10;• Cover delivery exports, fractional since and alert copies in storetest"><code>One&#8203;Bus&#8203;Away/&#8203;sidecar</code></a>
 <a href="https://github.com/OneBusAway/vehicle-positions/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/vehicle-positions&#10;&#10;• Link route analytics to that route&#x27;s cleared alerts&#10;• Describe the minute saves of the feed health hour in progress&#10;• docs: describe predicted stops and exact-frequency trips in the trip updates feed&#10;and 1 more"><code>vehicle-positions</code></a>
 </td>
 <td align="center" valign="top" width="33%" colspan="2">
@@ -321,7 +321,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <br><b>OWASP</b><br>
 <a href="https://github.com/OWASP/DockSec/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/DockSec&#10;&#10;• fix(autofix): leave an explicit USER root alone in --fix"><code>DockSec</code></a>
 <a href="https://github.com/OWASP/owasp-ctf-in-a-box/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/owasp-ctf-in-a-box&#10;&#10;• fix(web): keep the solves feed in step when a progress reset fails partway (#996)"><code>owasp-ctf-in-a-box</code></a>
-<a href="https://github.com/OWASP/SecurityShepherd/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/SecurityShepherd&#10;&#10;• fix: tell the user when a password change fails (#1215)"><code>SecurityShepherd</code></a>
+<a href="https://github.com/OWASP/SecurityShepherd/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/SecurityShepherd&#10;&#10;• fix: tell the user when a password change fails (#1215)"><code>Security&#8203;Shepherd</code></a>
 </td>
 </tr>
 <tr>
@@ -355,7 +355,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3ASciML" title="SciML: 2 repositories"><img src="./docs/assets/logo-sciml.svg" width="72" alt="SciML logo"></a>
 <br><b>SciML</b><br>
 <a href="https://github.com/SciML/Sundials.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/Sundials.jl&#10;&#10;• Save the solver&#x27;s own state when reinit! gets a view of it"><code>Sundials.jl</code></a>
-<a href="https://github.com/SciML/SymbolicIndexingInterface.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/SymbolicIndexingInterface.jl&#10;&#10;• Keep the element type in remake_buffer without replacements"><code>SymbolicIndexingInterface.jl</code></a>
+<a href="https://github.com/SciML/SymbolicIndexingInterface.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/SymbolicIndexingInterface.jl&#10;&#10;• Keep the element type in remake_buffer without replacements"><code>Symbolic&#8203;Indexing&#8203;Interface.&#8203;jl</code></a>
 </td>
 </tr>
 </table>
@@ -412,7 +412,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/scikit-bio/scikit-bio-binaries/pulls?q=is%3Apr+author%3AChinmayShringi" title="scikit-bio/scikit-bio-binaries&#10;&#10;• Make distance matrix centering reproducible with OpenMP"><code>scikit-bio-binaries</code></a>
 <a href="https://github.com/gazebosim/sdformat/pulls?q=is%3Apr+author%3AChinmayShringi" title="gazebosim/sdformat&#10;&#10;• Clear destination attributes in Element::Copy"><code>sdformat</code></a>
 <a href="https://github.com/click-contrib/sphinx-click/pulls?q=is%3Apr+author%3AChinmayShringi" title="click-contrib/sphinx-click&#10;&#10;• Emit the documented sphinx-click-process-envvars event"><code>sphinx-click</code></a>
-<a href="https://github.com/sphinx-contrib/openapi/pulls?q=is%3Apr+author%3AChinmayShringi" title="sphinx-contrib/openapi&#10;&#10;• Render JSON body fields when the media type has parameters"><code>sphinx-contrib/openapi</code></a>
+<a href="https://github.com/sphinx-contrib/openapi/pulls?q=is%3Apr+author%3AChinmayShringi" title="sphinx-contrib/openapi&#10;&#10;• Render JSON body fields when the media type has parameters"><code>sphinx-contrib/&#8203;openapi</code></a>
 <a href="https://github.com/substrait-io/substrait-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="substrait-io/substrait-go&#10;&#10;• fix(extensions): exclude fixed arguments from variadic max"><code>substrait-go</code></a>
 <a href="https://github.com/tofuutils/tenv/pulls?q=is%3Apr+author%3AChinmayShringi" title="tofuutils/tenv&#10;&#10;• fix(github): accept a successful response that uses the last request"><code>tenv</code></a>
 <a href="https://github.com/thinkrail/thinkrail/pulls?q=is%3Apr+author%3AChinmayShringi" title="thinkrail/thinkrail&#10;&#10;• fix(web): refuse a used name for every new prompt template"><code>thinkrail</code></a>

@@ -31,6 +31,10 @@ class ContributionsTest(unittest.TestCase):
         for absent in ("In review", "Coro", "Netflix"):
             self.assertNotIn(absent, html)
 
+    def test_only_long_names_get_break_points(self):
+        self.assertEqual(contributions.wrappable("SymbolicIndexingInterface.jl"), "Symbolic&#8203;Indexing&#8203;Interface.&#8203;jl")
+        self.assertEqual(contributions.wrappable("BigQuery-Agent-Analytics-SDK"), "BigQuery-Agent-Analytics-SDK")
+
     def test_hover_text_is_escaped_and_limited(self):
         _, link = contributions.chip("a/b", ['Say "hi" <b>', "Two" + chr(0x2014), "Three", "Four", "Five"])
         self.assertIn('title="a/b&#10;&#10;• Say &quot;hi&quot; &lt;b&gt;&#10;• Two-&#10;• Three&#10;and 2 more"', link)
