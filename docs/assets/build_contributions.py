@@ -12,7 +12,6 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import quote
 from urllib.request import urlopen
 
 
@@ -161,12 +160,7 @@ def expandable_chips(repositories, stars):
     rest = {repo: titles for repo, titles in repositories.items() if repo not in known}
     return f"""{chips({repo: repositories[repo] for repo in known})}
 
-<details><summary><b>+{len(rest)} more</b></summary>
-<br>
-
-{chips(rest)}
-
-</details>"""
+{fold(f"<b>+{len(rest)} more</b>", chips(rest))}"""
 
 
 def count_text(repositories):
@@ -180,14 +174,23 @@ def in_groups(groups, repositories):
     return sorted((item for item in found if item[1]), key=lambda item: (-len(item[1]), item[0][0].lower()))
 
 
-def banners(groups, repositories, stars):
-    blocks = []
-    for (name, _, _, owners), own in in_groups(groups, repositories):
-        query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
-        label = f"{escape(name)}, {count_text(own)}"
-        blocks.append(f'''<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{label}"><img src="./docs/assets/{banner_name(name)}" width="100%" height="56" alt="{label}"></a>
+def fold(summary, content, is_open=False):
+    return f"""<details{" open" if is_open else ""}><summary>{summary}</summary>
+<br>
 
-{expandable_chips(own, stars)}''')
+{content}
+
+</details>"""
+
+
+def banners(groups, repositories, stars, first_open=False):
+    """One banner per group that opens its repositories. An open one starts with the best-known ones."""
+    blocks = []
+    for index, ((name, *_), own) in enumerate(in_groups(groups, repositories)):
+        is_open = first_open and index == 0
+        # GitHub links a plain image to its file, so a click would leave the page. It leaves a picture alone.
+        banner = f'<picture><img src="./docs/assets/{banner_name(name)}" width="95%" height="56" alt="{escape(name)}, {count_text(own)}"></picture>'
+        blocks.append(fold(banner, expandable_chips(own, stars) if is_open else chips(own), is_open))
     return "\n\n".join(blocks)
 
 
@@ -199,19 +202,13 @@ def render(pull_requests, today):
     merged = sum(pull_request["state"] == "MERGED" for pull_request in pull_requests)
     search = f"https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3A{ACCOUNT}+-user%3A{ACCOUNT}"
     return f"""Projects I have sent pull requests to, with <a href="{search}"><b>{merged} merged</b></a> as of {today:%B} {today.day}, {today.year}.
-<br>Hover over a repository to see what I worked on, or click it to open the pull requests.
+<br>Click a heading or a company to open it. Hover over a repository to see what I worked on.
 
-### 🏢 Companies
+{fold("<h3>🏢 Companies</h3>", banners(COMPANIES, repositories, stars, first_open=True), is_open=True)}
 
-{banners(COMPANIES, repositories, stars)}
+{fold("<h3>🤝 Foundations and communities</h3>", banners(COMMUNITIES, repositories, stars))}
 
-### 🤝 Foundations and communities
-
-{banners(COMMUNITIES, repositories, stars)}
-
-### 📦 More projects
-
-{expandable_chips(others, stars)}"""
+{fold("<h3>📦 More projects</h3>", chips(others))}"""
 
 
 def write_banners(repositories):

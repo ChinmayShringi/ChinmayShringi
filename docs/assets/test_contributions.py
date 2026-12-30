@@ -26,9 +26,18 @@ class ContributionsTest(unittest.TestCase):
         self.assertIn("<b>4 merged</b></a> as of December 5, 2026", html)
         for label in ("go-cloud", "dart-lang/test", "buffa", "tool"):
             self.assertIn(f"<code>{label}</code>", html)
-        self.assertIn('title="Google, 2 repositories"', html)
+        self.assertIn('alt="Google, 2 repositories"', html)
         for absent in ("In review", "Coro", "Netflix"):
             self.assertNotIn(absent, html)
+
+    def test_only_the_first_company_starts_open_and_every_part_closes(self):
+        html = contributions.render([
+            pull_request("google/go-cloud"), pull_request("google/bumble"), pull_request("anthropics/buffa"),
+            pull_request("OWASP/ASVS"), pull_request("example/tool"),
+        ], date(2026, 12, 5))
+        self.assertEqual((html.count("<details open>"), html.count("<details>")), (2, 4))
+        self.assertEqual(html.count("</details>"), 6)
+        self.assertLess(html.index("<details open><summary><picture>"), html.index("Google, 2 repositories"))
 
     def test_long_list_shows_the_best_known_repositories_and_opens_the_rest(self):
         stars = {f"google/repo-{number}": number for number in range(12)}

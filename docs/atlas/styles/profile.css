@@ -48,9 +48,9 @@ th { background: var(--surface-raised); }
 a:has(> code) { display: inline-block; margin: 0.16rem 0.08rem; text-decoration: none; }
 a > code { display: block; padding: 0.2em 0.55em; border: 1px solid var(--border); border-radius: 0.35em; background: linear-gradient(100deg, #f85d7f, #f8d866) no-repeat 0 100% / 100% 0 var(--surface); transition: background-size 0.18s ease-out, color 0.12s; }
 a:is(:hover, :focus-visible) > code { color: var(--canvas); border-color: #f8a072; background-size: 100% 100%; }
-img[src*="/banner-"] { display: block; height: 56px; margin-top: 1.4rem; transition: filter 0.18s; }
-a:is(:hover, :focus-visible) > img[src*="/banner-"] { filter: brightness(1.35); }
-@media (prefers-reduced-motion: reduce) { a > code, img[src*="/banner-"] { transition: none; } }
+img[src*="/banner-"] { display: block; width: 100%; height: 56px; transition: filter 0.18s; }
+summary:is(:hover, :focus-visible) img[src*="/banner-"] { filter: brightness(1.35); }
+@media (prefers-reduced-motion: reduce) { a > code, img[src*="/banner-"], summary::before { transition: none; } }
 table:not(:has(td[width="50%"])) tbody tr:nth-child(even) { background: var(--surface); }
 td h3:first-child { margin-top: 0.35rem; }
 #research-publications { scroll-margin-top: 1.25rem; }
@@ -63,8 +63,14 @@ details[open] { background: var(--canvas); }
 summary { color: var(--ink); font-weight: 600; cursor: pointer; }
 summary::marker { color: var(--accent); }
 summary:hover { color: var(--accent); }
-details:has(> a > code, > p > a > code) { padding: 0; border: 0; background: none; }
-details:has(> a > code, > p > a > code) > br { display: none; }
+details:has(> summary > :is(h3, picture, b)) { margin-block: 0.7rem; padding: 0; border: 0; background: none; }
+details:has(> summary > :is(h3, picture, b)) > br { display: none; }
+summary:has(> :is(h3, picture)) { display: flex; align-items: center; gap: 0.6rem; list-style: none; }
+summary:has(> :is(h3, picture))::-webkit-details-marker { display: none; }
+summary:has(> :is(h3, picture))::before { content: "\25B8"; color: var(--accent); transition: transform 0.18s; }
+details[open] > summary:has(> :is(h3, picture))::before { transform: rotate(90deg); }
+summary > h3 { margin: 0; }
+summary > picture { flex: 1; min-width: 0; }
 @media (max-width: 600px) {
   nav, main { width: 100%; }
   nav { min-height: 3.25rem; padding-inline: 0.8rem; gap: 0.8rem; font-size: 0.82rem; }
