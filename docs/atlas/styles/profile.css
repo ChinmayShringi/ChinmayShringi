@@ -75,6 +75,8 @@ summary:hover { color: var(--accent); }
   th, td { padding: 0.4rem; }
   table:has(td[width="50%"]), table:has(td[width="50%"]) :is(tbody, tr, td) { display: block; width: 100%; }
   table:has(td[width="50%"]) td + td { margin-top: 0.55rem; }
+  table:has(img[alt$=" logo"]), table:has(img[alt$=" logo"]) :is(tbody, tr, td) { display: block; width: 100%; }
+  table:has(img[alt$=" logo"]) tr > td { margin-top: 0; border-width: 0 0 1px; }
 }
 @media (max-width: 440px) {
   nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 1.4rem; row-gap: 0; padding-block: 0.25rem; }

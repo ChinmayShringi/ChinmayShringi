@@ -41,7 +41,7 @@ class ContributionsTest(unittest.TestCase):
             repositories = {f"owner{index}/repo": ["Fix"] for index in range(count)}
             repositories.update({f"owner5/repo{index}": ["Fix"] for index in range(contributions.FULL_WIDTH_FROM)})
             rows = contributions.wall(names, repositories).split("<tr>")[1:]
-            self.assertTrue(all(sum(map(int, re.findall(r'colspan="(\d)"', row))) == contributions.COLUMNS for row in rows))
+            self.assertTrue(all(sum(map(int, re.findall(r'colspan="(\d)"', row))) == contributions.GRID for row in rows))
 
     def test_each_owner_has_one_group_and_each_group_its_own_tile(self):
         groups = contributions.COMPANIES + contributions.COMMUNITIES

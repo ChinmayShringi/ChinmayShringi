@@ -62,8 +62,10 @@ DESCRIBED_ELSEWHERE = {"bblackheart013", "BMG2001nyu", "rahilsinghi", "sariyariz
 
 # Repository names that say nothing without their owner.
 GENERIC_NAMES = {"cli", "js-sdk", "js-sdk-contrib", "mcp-server", "openapi", "rust-sdk-contrib", "sidecar", "test", "tools"}
-FULL_WIDTH_FROM = 12  # A group with this many repositories gets a row of its own.
-COLUMNS = 3
+PALE_LOGOS = {"dora-rs"}  # Transparent logos in light colors need a dark tile.
+FULL_WIDTH_FROM = 5  # A group with this many repositories gets a row of its own.
+CARDS_PER_ROW = 3
+GRID = 6  # Table columns. One, two or three cards can share them evenly.
 TOOLTIP_TITLES = 3
 
 QUERY = """query($endCursor: String) { user(login: "%s") { pullRequests(first: 100, after: $endCursor) {
@@ -81,7 +83,7 @@ TILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
   </style>
   <clipPath id="round"><rect x="18" y="18" width="60" height="60" rx="13"/></clipPath>
   <g class="logo" clip-path="url(#round)">
-    <rect x="18" y="18" width="60" height="60" fill="#fff"/>
+    <rect x="18" y="18" width="60" height="60" fill="{backing}"/>
     <image x="18" y="18" width="60" height="60" xlink:href="data:{kind};base64,{data}"/>
   </g>
   <path class="corner" style="--x:4px;--y:4px" d="M4 16V8a4 4 0 0 1 4-4h8"/>
@@ -138,11 +140,10 @@ def chips(repositories):
     return "\n".join(link for _, link in sorted(chip(*item) for item in repositories.items()))
 
 
-def cell(name, owners, repositories, span):
+def cell(name, owners, repositories, cards_in_row):
     count = f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
     query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
-    width = "100%" if span == COLUMNS else f"{100 * span // COLUMNS}%"
-    return f"""<td align="center" valign="top" width="{width}" colspan="{span}">
+    return f"""<td align="center" valign="top" width="{100 // cards_in_row}%" colspan="{GRID // cards_in_row}">
 <a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{escape(name)}: {count}"><img src="./docs/assets/{tile_name(name)}" width="84" alt="{escape(name)} logo"></a>
 <br><b>{escape(name)}</b><br>
 {chips(repositories)}
@@ -150,17 +151,16 @@ def cell(name, owners, repositories, span):
 
 
 def wall(groups, repositories):
-    """Large groups on rows of their own, then the others side by side. The last row is always filled."""
+    """Large groups on rows of their own, then the others side by side. Every row is filled evenly."""
     found = [(name, owners, {repo: titles for repo, titles in repositories.items() if owner_of(repo) in owners})
              for name, _, owners in groups]
     found = sorted((group for group in found if group[2]), key=lambda group: (-len(group[2]), group[0].lower()))
     large = [group for group in found if len(group[2]) >= FULL_WIDTH_FROM]
     small = found[len(large):]
-    rows = [[cell(*group, COLUMNS)] for group in large]
-    for start in range(0, len(small), COLUMNS):
-        row = small[start:start + COLUMNS]
-        rows.append([cell(*group, 1) for group in row[:-1]] + [cell(*row[-1], COLUMNS - len(row) + 1)])
-    return "<table>\n" + "\n".join("<tr>\n" + "\n".join(row) + "\n</tr>" for row in rows) + "\n</table>"
+    rows = [[group] for group in large]
+    rows += [small[start:start + CARDS_PER_ROW] for start in range(0, len(small), CARDS_PER_ROW)]
+    cells = ["\n".join(cell(*group, len(row)) for group in row) for row in rows]
+    return "<table>\n" + "\n".join(f"<tr>\n{row}\n</tr>" for row in cells) + "\n</table>"
 
 
 def render(pull_requests, today):
@@ -195,7 +195,8 @@ def write_tiles():
         for index, (name, avatar, _) in enumerate(groups):
             with urlopen(f"https://avatars.githubusercontent.com/u/{avatar}?s=120&v=4", timeout=20) as response:
                 kind, data = response.headers["Content-Type"], b64encode(response.read()).decode()
-            tile = TILE.format(name=escape(name), kind=kind, data=data, delay=0.6 * index)
+            backing = "#161b22" if name in PALE_LOGOS else "#fff"
+            tile = TILE.format(backing=backing, name=escape(name), kind=kind, data=data, delay=0.6 * index)
             (OUT / tile_name(name)).write_text(tile, encoding="utf-8")
 
 
