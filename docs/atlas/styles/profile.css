@@ -67,7 +67,7 @@ details:has(> summary > :is(h3, picture, b)) { margin-block: 0.7rem; padding: 0;
 details:has(> summary > :is(h3, picture, b)) > br { display: none; }
 summary:has(> :is(h3, picture)) { display: flex; align-items: center; gap: 0.6rem; list-style: none; }
 summary:has(> :is(h3, picture))::-webkit-details-marker { display: none; }
-summary:has(> :is(h3, picture))::before { content: "\25B8"; color: var(--accent); transition: transform 0.18s; }
+summary:has(> :is(h3, picture))::before { content: "\25B6\FE0E"; color: var(--accent); font-size: 0.8rem; transition: transform 0.18s; }
 details[open] > summary:has(> :is(h3, picture))::before { transform: rotate(90deg); }
 summary > h3 { margin: 0; }
 summary > picture { flex: 1; min-width: 0; }
