@@ -823,8 +823,8 @@ const projects = {
 
 ## 💭 Dev Quote of the Day & 💻 Random Dev Joke
 
-<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-quote.svg" width="100%" height="176"><img src="./docs/assets/card-quote.svg" width="49%" height="176" alt="Developer quotes, one after another"></picture>
-<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-joke.svg" width="100%" height="176"><img src="./docs/assets/card-joke.svg" width="49%" height="176" alt="Developer jokes, one after another"></picture>
+<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-quote.svg" width="100%" height="160"><img src="./docs/assets/card-quote.svg" width="49%" height="160" alt="Developer quotes, one after another"></picture>
+<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-joke.svg" width="100%" height="160"><img src="./docs/assets/card-joke.svg" width="49%" height="160" alt="Developer jokes, one after another"></picture>
 
 ## 📡 Signal Transmission (Contact)
 
