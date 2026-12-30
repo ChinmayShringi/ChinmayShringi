@@ -5,8 +5,8 @@ from xml.etree import ElementTree
 import build_contributions as contributions
 
 
-def pull_request(name, state="MERGED", title="Fix a bug", private=False, stars=0):
-    return {"title": title, "state": state, "repository": {"nameWithOwner": name, "isPrivate": private, "stargazerCount": stars}}
+def pull_request(name, state="MERGED", title="Fix a bug", private=False):
+    return {"title": title, "state": state, "repository": {"nameWithOwner": name, "isPrivate": private}}
 
 
 class ContributionsTest(unittest.TestCase):
@@ -26,28 +26,10 @@ class ContributionsTest(unittest.TestCase):
         self.assertIn("<b>4 merged</b></a> as of December 5, 2026", html)
         for label in ("go-cloud", "dart-lang/test", "buffa", "tool"):
             self.assertIn(f"<code>{label}</code>", html)
-        self.assertIn('alt="Google, 2 repositories"', html)
+        self.assertIn('title="Google, 2 repositories"', html)
+        self.assertNotIn("<details", html)
         for absent in ("In review", "Coro", "Netflix"):
             self.assertNotIn(absent, html)
-
-    def test_only_the_first_company_starts_open_and_every_part_closes(self):
-        html = contributions.render([
-            pull_request("google/go-cloud"), pull_request("google/bumble"), pull_request("anthropics/buffa"),
-            pull_request("OWASP/ASVS"), pull_request("example/tool"),
-        ], date(2026, 12, 5))
-        self.assertEqual((html.count("<details open>"), html.count("<details>")), (2, 4))
-        self.assertEqual(html.count("</details>"), 6)
-        self.assertLess(html.index("<details open><summary><picture>"), html.index("Google, 2 repositories"))
-
-    def test_long_list_shows_the_best_known_repositories_and_opens_the_rest(self):
-        stars = {f"google/repo-{number}": number for number in range(12)}
-        html = contributions.expandable_chips({repo: ["Fix"] for repo in stars}, stars)
-        shown, hidden = html.split("<details><summary><b>+5 more</b></summary>")
-        self.assertEqual((shown.count("<code>"), hidden.count("<code>")), (7, 5))
-        self.assertIn("<code>repo-11</code>", shown)
-        self.assertIn("<code>repo-0</code>", hidden)
-        few = {repo: ["Fix"] for repo in list(stars)[:9]}
-        self.assertNotIn("<details>", contributions.expandable_chips(few, stars))
 
     def test_only_long_names_get_break_points(self):
         self.assertEqual(contributions.wrappable("SymbolicIndexingInterface.jl"), "Symbolic&#8203;Indexing&#8203;Interface.&#8203;jl")

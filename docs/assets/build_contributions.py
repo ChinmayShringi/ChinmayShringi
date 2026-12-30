@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import quote
 from urllib.request import urlopen
 
 
@@ -62,11 +63,10 @@ DESCRIBED_ELSEWHERE = {"bblackheart013", "BMG2001nyu", "rahilsinghi", "sariyariz
 # Repository names that say nothing without their owner.
 GENERIC_NAMES = {"cli", "js-sdk", "js-sdk-contrib", "mcp-server", "openapi", "rust-sdk-contrib", "sidecar", "test", "tools"}
 TOOLTIP_TITLES = 3
-SHOWN = 7  # a longer list shows its repositories with the most stars and opens on a click
 
 QUERY = """query($endCursor: String) { user(login: "%s") { pullRequests(first: 100, after: $endCursor) {
   pageInfo { hasNextPage endCursor }
-  nodes { title state repository { nameWithOwner isPrivate stargazerCount } } } } }""" % ACCOUNT
+  nodes { title state repository { nameWithOwner isPrivate } } } } }""" % ACCOUNT
 
 # Without a viewBox the banner keeps its height and text size at every width, so it also fits a phone.
 BANNER = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
@@ -115,11 +115,6 @@ def titles_by_repository(pull_requests):
     return dict(titles)
 
 
-def stars_by_repository(pull_requests):
-    return {pull_request["repository"]["nameWithOwner"]: pull_request["repository"]["stargazerCount"]
-            for pull_request in pull_requests}
-
-
 def owner_of(repository):
     return repository.split("/")[0]
 
@@ -152,17 +147,6 @@ def chips(repositories):
     return "\n".join(link for _, link in sorted(chip(*item) for item in repositories.items()))
 
 
-def expandable_chips(repositories, stars):
-    """All repositories, or the best-known ones followed by a "+N more" that opens the rest."""
-    if len(repositories) <= SHOWN + 2:
-        return chips(repositories)
-    known = sorted(repositories, key=lambda repo: (-stars[repo], repo.lower()))[:SHOWN]
-    rest = {repo: titles for repo, titles in repositories.items() if repo not in known}
-    return f"""{chips({repo: repositories[repo] for repo in known})}
-
-{fold(f"<b>+{len(rest)} more</b>", chips(rest))}"""
-
-
 def count_text(repositories):
     return f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
 
@@ -174,41 +158,38 @@ def in_groups(groups, repositories):
     return sorted((item for item in found if item[1]), key=lambda item: (-len(item[1]), item[0][0].lower()))
 
 
-def fold(summary, content, is_open=False):
-    return f"""<details{" open" if is_open else ""}><summary>{summary}</summary>
-<br>
-
-{content}
-
-</details>"""
-
-
-def banners(groups, repositories, stars, first_open=False):
-    """One banner per group that opens its repositories. An open one starts with the best-known ones."""
+def banners(groups, repositories):
     blocks = []
-    for index, ((name, *_), own) in enumerate(in_groups(groups, repositories)):
-        is_open = first_open and index == 0
-        # GitHub links a plain image to its file, so a click would leave the page. It leaves a picture alone.
-        banner = f'<picture><img src="./docs/assets/{banner_name(name)}" width="95%" height="56" align="absmiddle" alt="{escape(name)}, {count_text(own)}"></picture>'
-        blocks.append(fold(banner, expandable_chips(own, stars) if is_open else chips(own), is_open))
+    for (name, _, _, owners), own in in_groups(groups, repositories):
+        query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
+        label = f"{escape(name)}, {count_text(own)}"
+        blocks.append(f'''<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{label}"><img src="./docs/assets/{banner_name(name)}" width="100%" height="56" alt="{label}"></a>
+
+{chips(own)}''')
     return "\n\n".join(blocks)
 
 
 def render(pull_requests, today):
-    repositories, stars = titles_by_repository(pull_requests), stars_by_repository(pull_requests)
+    repositories = titles_by_repository(pull_requests)
     grouped = {owner for _, _, _, owners in COMPANIES + COMMUNITIES for owner in owners}
     others = {repo: titles for repo, titles in repositories.items()
               if owner_of(repo) not in grouped | DESCRIBED_ELSEWHERE}
     merged = sum(pull_request["state"] == "MERGED" for pull_request in pull_requests)
     search = f"https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3A{ACCOUNT}+-user%3A{ACCOUNT}"
     return f"""Projects I have sent pull requests to, with <a href="{search}"><b>{merged} merged</b></a> as of {today:%B} {today.day}, {today.year}.
-<br>Click a heading or a company to open it. Hover over a repository to see what I worked on.
+<br>Hover over a repository to see what I worked on, or click it to open the pull requests.
 
-{fold("<h3>🏢 Companies</h3>", banners(COMPANIES, repositories, stars, first_open=True), is_open=True)}
+### 🏢 Companies
 
-{fold("<h3>🤝 Foundations and communities</h3>", banners(COMMUNITIES, repositories, stars))}
+{banners(COMPANIES, repositories)}
 
-{fold("<h3>📦 More projects</h3>", chips(others))}"""
+### 🤝 Foundations and communities
+
+{banners(COMMUNITIES, repositories)}
+
+### 📦 More projects
+
+{chips(others)}"""
 
 
 def write_banners(repositories):

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="176" role="img" aria-labelledby="title">
+  <title id="title">Random dev joke</title>
+  <style>
+    .card { position: relative; height: 176px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .label { position: absolute; top: 16px; left: 24px; color: #f8d866; font-size: 14px; font-weight: 600; }
+    .slide { position: absolute; top: 48px; left: 24px; right: 20px; opacity: 0; animation: show 45s infinite; }
+    .slide p { margin: 0 0 8px; color: #f0f6fc; font-size: 17px; line-height: 1.4; }
+    .slide .second { color: #9198a1; font-size: 15px; }
+    .s0 { animation-delay: 0s; }
+    .s1 { animation-delay: 9s; }
+    .s2 { animation-delay: 18s; }
+    .s3 { animation-delay: 27s; }
+    .s4 { animation-delay: 36s; }
+    @keyframes show { 0% { opacity: 0; } 1.2%, 18.8% { opacity: 1; } 20.0%, 100% { opacity: 0; } }
+    @media (max-width: 330px) { .slide p { font-size: 15px; } .slide .second { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .slide { animation: none; } .s0 { opacity: 1; } }
+  </style>
+  <rect width="100%" height="176" fill="#161b22"/>
+  <rect width="5" height="176" fill="#f8d866"/>
+  <foreignObject width="100%" height="176">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="card">
+      <div class="label">Random dev joke</div>
+      <div class="slide s0"><p>Why does the Docker container fail?</p><p class="second">So that Kubernetes can start it again.</p></div>
+      <div class="slide s1"><p>What did the process say after working in an infinite loop all day?</p><p class="second">I need a break.</p></div>
+      <div class="slide s2"><p>How did the developer announce their engagement?</p><p class="second">They returned true!</p></div>
+      <div class="slide s3"><p>Why couldn't the user update a file on a shared server?</p><p class="second">They didn't have the write permissions.</p></div>
+      <div class="slide s4"><p>What did the psychic say to the developers?</p><p class="second">I see dev people.</p></div>
+    </div>
+  </foreignObject>
+</svg>

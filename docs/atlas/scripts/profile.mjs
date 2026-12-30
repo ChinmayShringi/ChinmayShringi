@@ -38,7 +38,7 @@ export function renderProfile(source) {
       a: ['href', 'title'], br: ['clear'], code: ['class'], details: ['open'], div: ['align'],
       h2: [{ name: 'id', values: ['research-publications'] }],
       img: ['src', 'alt', 'title', 'width', 'height', 'align'], ol: ['start'], p: ['align'],
-      source: ['srcset', 'media', 'type'], td: ['width', 'align', 'colspan', 'rowspan'], th: ['align', 'scope'],
+      source: ['srcset', 'media', 'type', 'width', 'height'], td: ['width', 'align', 'colspan', 'rowspan'], th: ['align', 'scope'],
     },
     allowedClasses: { code: ['language-*'] },
     allowedSchemes: ['https', 'mailto'],

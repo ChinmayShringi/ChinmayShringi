@@ -16,6 +16,8 @@ To refresh the two snake images, check out [Platane/snk v3.5.0](https://github.c
 
 `build_contributions.py` rewrites the README part between the `contributed-repositories` comments and the `banner-*.svg` files it uses. Closed pull requests and private repositories are left out. To give an owner its own banner, add it to `COMPANIES` or `COMMUNITIES` in the script. The text shown on hover is the title of up to three pull requests.
 
+`build_cards.py` draws the quote card, the joke card, and the contact buttons. Change the texts at the top of the script and run it again.
+
 Edit the project directory between the `public-contributions:start` and `public-contributions:end` HTML comments in the root README. The site build also publishes this section at `/contributions`. Refresh the dated totals when updating the directory, rebuild the site, and check the four images and the directory on the public deployment.
 
 ## Build and publish the Markdown profile

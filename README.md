@@ -80,27 +80,16 @@ const chinmay = {
 
 <!-- contributed-repositories:start -->
 Projects I have sent pull requests to, with <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3AChinmayShringi+-user%3AChinmayShringi"><b>192 merged</b></a> as of December 30, 2026.
-<br>Click a heading or a company to open it. Hover over a repository to see what I worked on.
+<br>Hover over a repository to see what I worked on, or click it to open the pull requests.
 
-<details open><summary><h3>🏢 Companies</h3></summary>
-<br>
+### 🏢 Companies
 
-<details open><summary><picture><img src="./docs/assets/banner-google.svg" width="95%" height="56" align="absmiddle" alt="Google, 51 repositories"></picture></summary>
-<br>
-
-<a href="https://github.com/angular/angular-cli/pulls?q=is%3Apr+author%3AChinmayShringi" title="angular/angular-cli&#10;&#10;• fix(@angular/cli): return all required list_projects fields when no workspace is found"><code>angular-cli</code></a>
-<a href="https://github.com/angular/angularfire/pulls?q=is%3Apr+author%3AChinmayShringi" title="angular/angularfire&#10;&#10;• fix(auth): stop wrapping persistence and popup resolver classes"><code>angularfire</code></a>
-<a href="https://github.com/firebase/flutterfire/pulls?q=is%3Apr+author%3AChinmayShringi" title="firebase/flutterfire&#10;&#10;• fix(firestore): fix an issue where unlimited cache wasn&#x27;t properly set on Android and Windows"><code>flutterfire</code></a>
-<a href="https://github.com/google/go-cloud/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/go-cloud&#10;&#10;• pubsub/batcher: return from Shutdown when a byte limit is set and nothing is pending&#10;• mysql/azuremysql: don&#x27;t panic on time.Time arguments&#10;• docstore/mongodocstore: sort by _id when OrderBy names the ID field"><code>go-cloud</code></a>
-<a href="https://github.com/Kaggle/kaggle-cli/pulls?q=is%3Apr+author%3AChinmayShringi" title="Kaggle/kaggle-cli&#10;&#10;• fix(datasets): check the dataset slug characters before uploading"><code>kaggle-cli</code></a>
-<a href="https://github.com/GoogleChrome/lighthouse/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleChrome/lighthouse&#10;&#10;• core(user-timings): fix overlapping measures with the same name"><code>lighthouse</code></a>
-<a href="https://github.com/google/model-viewer/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/model-viewer&#10;&#10;• fix: measure skinned models correctly after a scale change"><code>model-viewer</code></a>
-
-<details><summary><b>+44 more</b></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Agoogle%20org%3Aangular%20org%3AChromeDevTools%20org%3Acloudspannerecosystem%20org%3Adart-lang%20org%3Afirebase%20org%3Agolang%20org%3Agoogle-ai-edge%20org%3Agoogle-deepmind%20org%3Agoogleads%20org%3Agoogleapis%20org%3AGoogleChrome%20org%3AGoogleChromeLabs%20org%3AGoogleCloudPlatform%20org%3AKaggle" title="Google, 51 repositories"><img src="./docs/assets/banner-google.svg" width="100%" height="56" alt="Google, 51 repositories"></a>
 
 <a href="https://github.com/google/agentmesh/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/agentmesh&#10;&#10;• fix(llmgateway): report a forced OpenAI tool call as tool use"><code>agentmesh</code></a>
 <a href="https://github.com/google/alioth/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/alioth&#10;&#10;• fix(fuse): translate the guest&#x27;s open flags on non-Linux hosts"><code>alioth</code></a>
+<a href="https://github.com/angular/angular-cli/pulls?q=is%3Apr+author%3AChinmayShringi" title="angular/angular-cli&#10;&#10;• fix(@angular/cli): return all required list_projects fields when no workspace is found"><code>angular-cli</code></a>
+<a href="https://github.com/angular/angularfire/pulls?q=is%3Apr+author%3AChinmayShringi" title="angular/angularfire&#10;&#10;• fix(auth): stop wrapping persistence and popup resolver classes"><code>angularfire</code></a>
 <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK&#10;&#10;• fix(utils): keep fenced JSON whose strings contain triple backticks&#10;• fix(failure_judge): take the judge endpoint&#x27;s project and location from the BigQuery client&#10;• fix(examples): stop the demo scrubber from raising on Windows paths&#10;and 7 more"><code>BigQuery-Agent-Analytics-SDK</code></a>
 <a href="https://github.com/GoogleChromeLabs/bubblewrap/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleChromeLabs/bubblewrap&#10;&#10;• fix(core): lock the splash screen for landscape-primary&#10;• fix(core): keep the saved maskable and monochrome icons when merge ignores them"><code>bubblewrap</code></a>
 <a href="https://github.com/google/bumble/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/bumble&#10;&#10;• Notify subscribers when the VOCS volume offset changes&#10;• Host: ignore command responses with a different opcode&#10;• Notify subscribers when the AICS audio input description changes&#10;and 1 more"><code>bumble</code></a>
@@ -115,9 +104,11 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/google/dtoolkit/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/dtoolkit&#10;&#10;• fix(overlay): resolve fragment targets one by one"><code>dtoolkit</code></a>
 <a href="https://github.com/GoogleCloudPlatform/evalbench/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleCloudPlatform/evalbench&#10;&#10;• fix(scorers): use an empty golden eval_query result in exact_match"><code>evalbench</code></a>
 <a href="https://github.com/google/flax/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/flax&#10;&#10;• fix(training): accept mixed fill value types in onehot"><code>flax</code></a>
+<a href="https://github.com/firebase/flutterfire/pulls?q=is%3Apr+author%3AChinmayShringi" title="firebase/flutterfire&#10;&#10;• fix(firestore): fix an issue where unlimited cache wasn&#x27;t properly set on Android and Windows"><code>flutterfire</code></a>
 <a href="https://github.com/google-deepmind/gbench/pulls?q=is%3Apr+author%3AChinmayShringi" title="google-deepmind/gbench&#10;&#10;• fix(deps): declare scipy as a base dependency for the stress pillar"><code>gbench</code></a>
 <a href="https://github.com/GoogleCloudPlatform/gce-rescue/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleCloudPlatform/gce-rescue&#10;&#10;• fix(diagnose): analyse a large console of LUKS spinner lines in seconds&#10;• fix(repair): find the fstab entry of a failed mount&#10;• feat(diagnose): report a debug kernel booted because grubenv is missing"><code>gce-rescue</code></a>
 <a href="https://github.com/golang/geo/pulls?q=is%3Apr+author%3AChinmayShringi" title="golang/geo&#10;&#10;• s2: round degrees in IntLatLngSnapper.SnapPoint&#10;• s2: fix invalid Cap.RectBound at the antimeridian&#10;• s2: fix ChainEdge for LaxLoop and PointVector"><code>geo</code></a>
+<a href="https://github.com/google/go-cloud/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/go-cloud&#10;&#10;• pubsub/batcher: return from Shutdown when a byte limit is set and nothing is pending&#10;• mysql/azuremysql: don&#x27;t panic on time.Time arguments&#10;• docstore/mongodocstore: sort by _id when OrderBy names the ID field"><code>go-cloud</code></a>
 <a href="https://github.com/google/gonids/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/gonids&#10;&#10;• keep repeated app-layer-protocol options in ParseRule"><code>gonids</code></a>
 <a href="https://github.com/googleads/google-ads-mcp/pulls?q=is%3Apr+author%3AChinmayShringi" title="googleads/google-ads-mcp&#10;&#10;• Show readable errors when the API quota is exhausted"><code>google-ads-mcp</code></a>
 <a href="https://github.com/googleapis/google-cloud-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="googleapis/google-cloud-go&#10;&#10;• fix(httpreplay): release listener and connections on Close"><code>google-cloud-go</code></a>
@@ -125,12 +116,15 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/googleapis/google-cloud-rust/pulls?q=is%3Apr+author%3AChinmayShringi" title="googleapis/google-cloud-rust&#10;&#10;• fix(storage): clamp bidi read range values"><code>google-cloud-rust</code></a>
 <a href="https://github.com/google/highway/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/highway&#10;&#10;• Fix hwy::Stats for counts above 2^31"><code>highway</code></a>
 <a href="https://github.com/google/jsonschema-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/jsonschema-go&#10;&#10;• fix: accept maps with named string key types"><code>jsonschema-go</code></a>
+<a href="https://github.com/Kaggle/kaggle-cli/pulls?q=is%3Apr+author%3AChinmayShringi" title="Kaggle/kaggle-cli&#10;&#10;• fix(datasets): check the dataset slug characters before uploading"><code>kaggle-cli</code></a>
 <a href="https://github.com/GoogleCloudPlatform/knowledge-compiler/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleCloudPlatform/knowledge-compiler&#10;&#10;• fix(extract): keep XLSX columns aligned after blank cells&#10;• fix(extract): read text inside grouped PPTX shapes"><code>knowledge-compiler</code></a>
+<a href="https://github.com/GoogleChrome/lighthouse/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleChrome/lighthouse&#10;&#10;• core(user-timings): fix overlapping measures with the same name"><code>lighthouse</code></a>
 <a href="https://github.com/GoogleChrome/lighthouse-ci/pulls?q=is%3Apr+author%3AChinmayShringi" title="GoogleChrome/lighthouse-ci&#10;&#10;• fix(cli): do not send camelCase copies of extraHeaders"><code>lighthouse-ci</code></a>
 <a href="https://github.com/google/mantis/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/mantis&#10;&#10;• fix(checklist): match child_process.spawnSync and execFileSync in the lexical scan&#10;• fix(correlator): keep cross-area leads when two directories share a name"><code>mantis</code></a>
 <a href="https://github.com/google/mcp-security/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/mcp-security&#10;&#10;• fix(secops): convert syntax_type to the secops enum in create_reference_list"><code>mcp-security</code></a>
 <a href="https://github.com/google/mdbook-i18n-helpers/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/mdbook-i18n-helpers&#10;&#10;• gettext: skip fuzzy translations of chapter titles"><code>mdbook-i18n-helpers</code></a>
 <a href="https://github.com/google-ai-edge/ml-drift/pulls?q=is%3Apr+author%3AChinmayShringi" title="google-ai-edge/ml-drift&#10;&#10;• Do not name a ConvGeneric weight variable f16"><code>ml-drift</code></a>
+<a href="https://github.com/google/model-viewer/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/model-viewer&#10;&#10;• fix: measure skinned models correctly after a scale change"><code>model-viewer</code></a>
 <a href="https://github.com/google/neuroglancer/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/neuroglancer&#10;&#10;• fix(layer): draw annotations and skeletons in layer order"><code>neuroglancer</code></a>
 <a href="https://github.com/google/osv-scalibr/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/osv-scalibr&#10;&#10;• fix(portage): split package names that contain parts starting with a digit"><code>osv-scalibr</code></a>
 <a href="https://github.com/google/pdl/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/pdl&#10;&#10;• [rust] Match the most specific child first in specialize()"><code>pdl</code></a>
@@ -144,12 +138,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/google/wuffs/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/wuffs&#10;&#10;• std/webp: decode a VP8L chunk after a VP8X chunk"><code>wuffs</code></a>
 <a href="https://github.com/google/xrblocks/pulls?q=is%3Apr+author%3AChinmayShringi" title="google/xrblocks&#10;&#10;• fix(sound): return correct AI audio status before playback and after streaming stops"><code>xrblocks</code></a>
 
-</details>
-
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-nvidia.svg" width="95%" height="56" align="absmiddle" alt="NVIDIA, 23 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3ANVIDIA%20org%3Aai-dynamo%20org%3ANVIDIA-NeMo%20org%3ANVlabs%20org%3Arapidsai" title="NVIDIA, 23 repositories"><img src="./docs/assets/banner-nvidia.svg" width="100%" height="56" alt="NVIDIA, 23 repositories"></a>
 
 <a href="https://github.com/NVIDIA/aicr/pulls?q=is%3Apr+author%3AChinmayShringi" title="NVIDIA/aicr&#10;&#10;• fix(assess): keep registry scans off node-provided images"><code>aicr</code></a>
 <a href="https://github.com/ai-dynamo/aiperf/pulls?q=is%3Apr+author%3AChinmayShringi" title="ai-dynamo/aiperf&#10;&#10;• fix(transports): keep connection setup out of the HTTP sending time"><code>aiperf</code></a>
@@ -175,10 +164,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/NVIDIA/TensorRT/pulls?q=is%3Apr+author%3AChinmayShringi" title="NVIDIA/TensorRT&#10;&#10;• ONNX GraphSurgeon: pass should_exclude_node on to subgraphs"><code>TensorRT</code></a>
 <a href="https://github.com/NVlabs/trajdata/pulls?q=is%3Apr+author%3AChinmayShringi" title="NVlabs/trajdata&#10;&#10;• Fix accumulating rounding error in vector map compression"><code>trajdata</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-amazon-web-services.svg" width="95%" height="56" align="absmiddle" alt="Amazon Web Services, 7 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Aaws%20org%3Aaws-controllers-k8s%20org%3Aaws-powertools%20org%3Aaws-samples%20org%3Aawslabs%20org%3Acdklabs" title="Amazon Web Services, 7 repositories"><img src="./docs/assets/banner-amazon-web-services.svg" width="100%" height="56" alt="Amazon Web Services, 7 repositories"></a>
 
 <a href="https://github.com/aws/aws-cdk/pulls?q=is%3Apr+author%3AChinmayShringi" title="aws/aws-cdk&#10;&#10;• fix(ec2): gp3 volumes smaller than 6 GiB reject the baseline of 3,000 IOPS"><code>aws-cdk</code></a>
 <a href="https://github.com/cdklabs/cdk-from-cfn/pulls?q=is%3Apr+author%3AChinmayShringi" title="cdklabs/cdk-from-cfn&#10;&#10;• fix: compare boolean parameters with boolean literals in Fn::Equals"><code>cdk-from-cfn</code></a>
@@ -188,94 +174,55 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/awslabs/soci-snapshotter/pulls?q=is%3Apr+author%3AChinmayShringi" title="awslabs/soci-snapshotter&#10;&#10;• fs/remote: retry when the response body breaks"><code>soci-snapshotter</code></a>
 <a href="https://github.com/awslabs/visual-asset-management-system/pulls?q=is%3Apr+author%3AChinmayShringi" title="awslabs/visual-asset-management-system&#10;&#10;• fix(pipelines): count .pt checkpoints as weights in the Cosmos Transfer model cache check&#10;• fix(pipelines): leave blobs/ out of the model cache backups (#3276)"><code>visual-asset-management-system</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-openai.svg" width="95%" height="56" align="absmiddle" alt="OpenAI, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Aopenai" title="OpenAI, 2 repositories"><img src="./docs/assets/banner-openai.svg" width="100%" height="56" alt="OpenAI, 2 repositories"></a>
 
 <a href="https://github.com/openai/codex-security/pulls?q=is%3Apr+author%3AChinmayShringi" title="openai/codex-security&#10;&#10;• fix(dependency-trace): find packages in Dockerfile.prod and similar files"><code>codex-security</code></a>
 <a href="https://github.com/openai/orchard/pulls?q=is%3Apr+author%3AChinmayShringi" title="openai/orchard&#10;&#10;• fix(cli): accept -q in &quot;orchard list&quot; subcommands"><code>orchard</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-red-hat.svg" width="95%" height="56" align="absmiddle" alt="Red Hat, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3ARedHatOfficial%20org%3Aquay%20org%3Aredhat-developer" title="Red Hat, 2 repositories"><img src="./docs/assets/banner-red-hat.svg" width="100%" height="56" alt="Red Hat, 2 repositories"></a>
 
 <a href="https://github.com/quay/claircore/pulls?q=is%3Apr+author%3AChinmayShringi" title="quay/claircore&#10;&#10;• osv: return known updaters when ecosystem list is unmodified"><code>claircore</code></a>
 <a href="https://github.com/redhat-developer/yaml-language-server/pulls?q=is%3Apr+author%3AChinmayShringi" title="redhat-developer/yaml-language-server&#10;&#10;• fix: keep the nesting when converting indented flow collections to block style"><code>yaml-language-server</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-amd.svg" width="95%" height="56" align="absmiddle" alt="AMD, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Aamd" title="AMD, 1 repository"><img src="./docs/assets/banner-amd.svg" width="100%" height="56" alt="AMD, 1 repository"></a>
 
 <a href="https://github.com/amd/gaia/pulls?q=is%3Apr+author%3AChinmayShringi" title="amd/gaia&#10;&#10;• docs(gaia): describe allowed_paths as a limit in the GAIA guide"><code>gaia</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-anthropic.svg" width="95%" height="56" align="absmiddle" alt="Anthropic, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Aanthropics" title="Anthropic, 1 repository"><img src="./docs/assets/banner-anthropic.svg" width="100%" height="56" alt="Anthropic, 1 repository"></a>
 
 <a href="https://github.com/anthropics/buffa/pulls?q=is%3Apr+author%3AChinmayShringi" title="anthropics/buffa&#10;&#10;• codegen: let enum values be named v, e, val or value"><code>buffa</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-docker.svg" width="95%" height="56" align="absmiddle" alt="Docker, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Adocker" title="Docker, 1 repository"><img src="./docs/assets/banner-docker.svg" width="100%" height="56" alt="Docker, 1 repository"></a>
 
 <a href="https://github.com/docker/buildx/pulls?q=is%3Apr+author%3AChinmayShringi" title="docker/buildx&#10;&#10;• bake: keep target ssh when the definition is remote"><code>buildx</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-github.svg" width="95%" height="56" align="absmiddle" alt="GitHub, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Agithub" title="GitHub, 1 repository"><img src="./docs/assets/banner-github.svg" width="100%" height="56" alt="GitHub, 1 repository"></a>
 
 <a href="https://github.com/github/squad/pulls?q=is%3Apr+author%3AChinmayShringi" title="github/squad&#10;&#10;• test(ci): fail or skip when the sitemap build or a workflow file is missing"><code>squad</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-ibm.svg" width="95%" height="56" align="absmiddle" alt="IBM, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3AIBM%20org%3Acarbon-design-system" title="IBM, 1 repository"><img src="./docs/assets/banner-ibm.svg" width="100%" height="56" alt="IBM, 1 repository"></a>
 
 <a href="https://github.com/carbon-design-system/carbon-components-svelte/pulls?q=is%3Apr+author%3AChinmayShringi" title="carbon-design-system/carbon-components-svelte&#10;&#10;• fix(code-snippet): name the inline copy button after its code"><code>carbon-components-svelte</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-langchain.svg" width="95%" height="56" align="absmiddle" alt="LangChain, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Alangchain-ai" title="LangChain, 1 repository"><img src="./docs/assets/banner-langchain.svg" width="100%" height="56" alt="LangChain, 1 repository"></a>
 
 <a href="https://github.com/langchain-ai/langchain-google/pulls?q=is%3Apr+author%3AChinmayShringi" title="langchain-ai/langchain-google&#10;&#10;• fix(genai): guess MIME type for GCS URIs in content blocks"><code>langchain-google</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-microsoft.svg" width="95%" height="56" align="absmiddle" alt="Microsoft, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Amicrosoft" title="Microsoft, 1 repository"><img src="./docs/assets/banner-microsoft.svg" width="100%" height="56" alt="Microsoft, 1 repository"></a>
 
 <a href="https://github.com/microsoft/regorus/pulls?q=is%3Apr+author%3AChinmayShringi" title="microsoft/regorus&#10;&#10;• fix(builtins): apply sprintf width, precision and hex verbs to strings like OPA"><code>regorus</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-netflix.svg" width="95%" height="56" align="absmiddle" alt="Netflix, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3ANetflix" title="Netflix, 1 repository"><img src="./docs/assets/banner-netflix.svg" width="100%" height="56" alt="Netflix, 1 repository"></a>
 
 <a href="https://github.com/Netflix/sureal/pulls?q=is%3Apr+author%3AChinmayShringi" title="Netflix/sureal&#10;&#10;• Skip missing votes in to_pc_dataset"><code>sureal</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-rapid7.svg" width="95%" height="56" align="absmiddle" alt="Rapid7, 1 repository"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Arapid7" title="Rapid7, 1 repository"><img src="./docs/assets/banner-rapid7.svg" width="100%" height="56" alt="Rapid7, 1 repository"></a>
 
 <a href="https://github.com/rapid7/metasploit-framework/pulls?q=is%3Apr+author%3AChinmayShringi" title="rapid7/metasploit-framework&#10;&#10;• Print disabled MikroTik PPP clients as disabled"><code>metasploit-framework</code></a>
 
-</details>
+### 🤝 Foundations and communities
 
-</details>
-
-<details><summary><h3>🤝 Foundations and communities</h3></summary>
-<br>
-
-<details><summary><picture><img src="./docs/assets/banner-cloud-native-computing-foundation.svg" width="95%" height="56" align="absmiddle" alt="Cloud Native Computing Foundation, 25 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Acncf%20org%3Acedar-policy%20org%3Acozystack%20org%3Adapr%20org%3Afalcosecurity%20org%3Afluent%20org%3Ahwameistor%20org%3Ainspektor-gadget%20org%3Ak8sgpt-ai%20org%3Akaito-project%20org%3Akubeflow%20org%3Akubescape%20org%3Aopen-feature%20org%3Aoras-project%20org%3Aoscal-compass%20org%3Aprojectcontour%20org%3Atheupdateframework" title="Cloud Native Computing Foundation, 25 repositories"><img src="./docs/assets/banner-cloud-native-computing-foundation.svg" width="100%" height="56" alt="Cloud Native Computing Foundation, 25 repositories"></a>
 
 <a href="https://github.com/cedar-policy/cedar-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="cedar-policy/cedar-go&#10;&#10;• internal/scanner: accept raw newlines in string literals"><code>cedar-go</code></a>
 <a href="https://github.com/oscal-compass/compliance-trestle/pulls?q=is%3Apr+author%3AChinmayShringi" title="oscal-compass/compliance-trestle&#10;&#10;• fix: keep control mappings moved by a csv-to-oscal-cd update"><code>compliance-trestle</code></a>
@@ -303,10 +250,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="oras-project/oras-go&#10;&#10;• fix(copy): fall back to a copy when a mount is denied&#10;• fix(copy): fall back to a copy when a mount is denied"><code>oras-go</code></a>
 <a href="https://github.com/kubescape/regolibrary/pulls?q=is%3Apr+author%3AChinmayShringi" title="kubescape/regolibrary&#10;&#10;• fix(C-0265): report a ClusterRole granted by a RoleBinding&#10;• fix(C-0211): report workloads without a securityContext in the fsGroup rules"><code>regolibrary</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-bazel-contrib.svg" width="95%" height="56" align="absmiddle" alt="Bazel Contrib, 7 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Abazel-contrib" title="Bazel Contrib, 7 repositories"><img src="./docs/assets/banner-bazel-contrib.svg" width="100%" height="56" alt="Bazel Contrib, 7 repositories"></a>
 
 <a href="https://github.com/bazel-contrib/bazel-gazelle/pulls?q=is%3Apr+author%3AChinmayShringi" title="bazel-contrib/bazel-gazelle&#10;&#10;• language/proto: avoid duplicate rule names for dotted files in file mode"><code>bazel-gazelle</code></a>
 <a href="https://github.com/bazel-contrib/bazel-lib/pulls?q=is%3Apr+author%3AChinmayShringi" title="bazel-contrib/bazel-lib&#10;&#10;• fix(copy_to_directory): keep the first character of top-level files with glob root_paths"><code>bazel-lib</code></a>
@@ -316,80 +260,51 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/bazel-contrib/rules_jvm_external/pulls?q=is%3Apr+author%3AChinmayShringi" title="bazel-contrib/rules_jvm_external&#10;&#10;• fix: name the clashing lock files instead of failing with a type error"><code>rules_jvm_external</code></a>
 <a href="https://github.com/bazel-contrib/target-determinator/pulls?q=is%3Apr+author%3AChinmayShringi" title="bazel-contrib/target-determinator&#10;&#10;• Fix comparison of matching targets around analysis cache clear"><code>target-determinator</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-nyu-secure-systems-lab.svg" width="95%" height="56" align="absmiddle" alt="NYU Secure Systems Lab, 4 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Asecure-systems-lab%20org%3ALind-Project" title="NYU Secure Systems Lab, 4 repositories"><img src="./docs/assets/banner-nyu-secure-systems-lab.svg" width="100%" height="56" alt="NYU Secure Systems Lab, 4 repositories"></a>
 
 <a href="https://github.com/Lind-Project/lind-docs/pulls?q=is%3Apr+author%3AChinmayShringi" title="Lind-Project/lind-docs&#10;&#10;• feat: update readme file"><code>lind-docs</code></a>
 <a href="https://github.com/Lind-Project/lind-wasm/pulls?q=is%3Apr+author%3AChinmayShringi" title="Lind-Project/lind-wasm&#10;&#10;• Porting VMMAP to RawPOSIX&#10;• feat: new constants folder&#10;• Syscall security nacl alignment&#10;and 23 more"><code>lind-wasm</code></a>
 <a href="https://github.com/Lind-Project/RawPOSIX/pulls?q=is%3Apr+author%3AChinmayShringi" title="Lind-Project/RawPOSIX&#10;&#10;• refactor: removed comments from fs_calls.rs&#10;• Fix directory cleanup issue in ut_lind_fs_mmap_invalid_flags_both test case&#10;• Fix out-of-range file descriptor error in `getdents` syscall&#10;and 59 more"><code>RawPOSIX</code></a>
 <a href="https://github.com/secure-systems-lab/securesystemslib/pulls?q=is%3Apr+author%3AChinmayShringi" title="secure-systems-lab/securesystemslib&#10;&#10;• storage: Truncate existing file in put()"><code>securesystemslib</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-onebusaway.svg" width="95%" height="56" align="absmiddle" alt="OneBusAway, 3 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3AOneBusAway" title="OneBusAway, 3 repositories"><img src="./docs/assets/banner-onebusaway.svg" width="100%" height="56" alt="OneBusAway, 3 repositories"></a>
 
 <a href="https://github.com/OneBusAway/go-gtfs/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/go-gtfs&#10;&#10;• Keep booking rules with unusable notice durations&#10;• Document that invalid booking durations are cleared&#10;• Compare the remaining trip and stop time fields in diff-static&#10;and 1 more"><code>go-gtfs</code></a>
 <a href="https://github.com/OneBusAway/sidecar/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/sidecar&#10;&#10;• Save alert translate&#x27;s header and description together&#10;• Cover late gateway probes and failed audience counts&#10;• Cover delivery exports, fractional since and alert copies in storetest"><code>One&#8203;Bus&#8203;Away/&#8203;sidecar</code></a>
 <a href="https://github.com/OneBusAway/vehicle-positions/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/vehicle-positions&#10;&#10;• Link route analytics to that route&#x27;s cleared alerts&#10;• Describe the minute saves of the feed health hour in progress&#10;• docs: describe predicted stops and exact-frequency trips in the trip updates feed&#10;and 1 more"><code>vehicle-positions</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-owasp.svg" width="95%" height="56" align="absmiddle" alt="OWASP, 3 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3AOWASP" title="OWASP, 3 repositories"><img src="./docs/assets/banner-owasp.svg" width="100%" height="56" alt="OWASP, 3 repositories"></a>
 
 <a href="https://github.com/OWASP/DockSec/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/DockSec&#10;&#10;• fix(autofix): leave an explicit USER root alone in --fix"><code>DockSec</code></a>
 <a href="https://github.com/OWASP/owasp-ctf-in-a-box/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/owasp-ctf-in-a-box&#10;&#10;• fix(web): keep the solves feed in step when a progress reset fails partway (#996)"><code>owasp-ctf-in-a-box</code></a>
 <a href="https://github.com/OWASP/SecurityShepherd/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/SecurityShepherd&#10;&#10;• fix: tell the user when a password change fails (#1215)"><code>Security&#8203;Shepherd</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-apache-software-foundation.svg" width="95%" height="56" align="absmiddle" alt="Apache Software Foundation, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Aapache" title="Apache Software Foundation, 2 repositories"><img src="./docs/assets/banner-apache-software-foundation.svg" width="100%" height="56" alt="Apache Software Foundation, 2 repositories"></a>
 
 <a href="https://github.com/apache/arrow-rs/pulls?q=is%3Apr+author%3AChinmayShringi" title="apache/arrow-rs&#10;&#10;• feat(arrow-avro): expose custom file metadata through `HeaderInfo`"><code>arrow-rs</code></a>
 <a href="https://github.com/apache/pulsar-client-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="apache/pulsar-client-go&#10;&#10;• [Issue 1780][producer] Do not write the producer name and the encryptor on a reconnect"><code>pulsar-client-go</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-d-language.svg" width="95%" height="56" align="absmiddle" alt="D Language, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Adlang" title="D Language, 2 repositories"><img src="./docs/assets/banner-d-language.svg" width="100%" height="56" alt="D Language, 2 repositories"></a>
 
 <a href="https://github.com/dlang/dmd/pulls?q=is%3Apr+author%3AChinmayShringi" title="dlang/dmd&#10;&#10;• Fix #24788 - [REG 2.064] x86-64 switch jump table drops the upper 32 bits of a ulong"><code>dmd</code></a>
 <a href="https://github.com/dlang/phobos/pulls?q=is%3Apr+author%3AChinmayShringi" title="dlang/phobos&#10;&#10;• Fix #11213: std.conv: round hex float input correctly"><code>phobos</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-dora-rs.svg" width="95%" height="56" align="absmiddle" alt="dora-rs, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3Adora-rs" title="dora-rs, 2 repositories"><img src="./docs/assets/banner-dora-rs.svg" width="100%" height="56" alt="dora-rs, 2 repositories"></a>
 
 <a href="https://github.com/dora-rs/dora/pulls?q=is%3Apr+author%3AChinmayShringi" title="dora-rs/dora&#10;&#10;• fix(examples): decode dora/logs entries in the log-aggregator viewer"><code>dora</code></a>
 <a href="https://github.com/dora-rs/dora-hub/pulls?q=is%3Apr+author%3AChinmayShringi" title="dora-rs/dora-hub&#10;&#10;• fix(dora-dataset-record): finish a single episode and record yuv420 cameras"><code>dora-hub</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-juliaai.svg" width="95%" height="56" align="absmiddle" alt="JuliaAI, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3AJuliaAI" title="JuliaAI, 2 repositories"><img src="./docs/assets/banner-juliaai.svg" width="100%" height="56" alt="JuliaAI, 2 repositories"></a>
 
 <a href="https://github.com/JuliaAI/Imbalance.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="JuliaAI/Imbalance.jl&#10;&#10;• Accept integers in a dictionary of ratios"><code>Imbalance.jl</code></a>
 <a href="https://github.com/JuliaAI/LearnAPI.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="JuliaAI/LearnAPI.jl&#10;&#10;• Pass properties as keywords to the constructor in clone"><code>LearnAPI.jl</code></a>
 
-</details>
-
-<details><summary><picture><img src="./docs/assets/banner-sciml.svg" width="95%" height="56" align="absmiddle" alt="SciML, 2 repositories"></picture></summary>
-<br>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Apublic%20author%3AChinmayShringi%20org%3ASciML" title="SciML, 2 repositories"><img src="./docs/assets/banner-sciml.svg" width="100%" height="56" alt="SciML, 2 repositories"></a>
 
 <a href="https://github.com/SciML/Sundials.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/Sundials.jl&#10;&#10;• Save the solver&#x27;s own state when reinit! gets a view of it"><code>Sundials.jl</code></a>
 <a href="https://github.com/SciML/SymbolicIndexingInterface.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/SymbolicIndexingInterface.jl&#10;&#10;• Keep the element type in remake_buffer without replacements"><code>Symbolic&#8203;Indexing&#8203;Interface.&#8203;jl</code></a>
 
-</details>
-
-</details>
-
-<details><summary><h3>📦 More projects</h3></summary>
-<br>
+### 📦 More projects
 
 <a href="https://github.com/mikepenz/action-junit-report/pulls?q=is%3Apr+author%3AChinmayShringi" title="mikepenz/action-junit-report&#10;&#10;• fix: annotate failures of classes named like `constructor` or `toString`"><code>action-junit-report</code></a>
 <a href="https://github.com/pensarai/apex/pulls?q=is%3Apr+author%3AChinmayShringi" title="pensarai/apex&#10;&#10;• Show hint message for non-command input on home screen"><code>apex</code></a>
@@ -450,8 +365,6 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <a href="https://github.com/unikraft/unikraft/pulls?q=is%3Apr+author%3AChinmayShringi" title="unikraft/unikraft&#10;&#10;• build: Keep building when the time program is missing"><code>unikraft</code></a>
 <a href="https://github.com/wazero/wazero/pulls?q=is%3Apr+author%3AChinmayShringi" title="wazero/wazero&#10;&#10;• wazevo: call the listener after functions that end in a tail call"><code>wazero</code></a>
 <a href="https://github.com/FluxML/Zygote.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="FluxML/Zygote.jl&#10;&#10;• Fix gradients of product iterators whose first element is not used"><code>Zygote.jl</code></a>
-
-</details>
 <!-- contributed-repositories:end -->
 
 ### ⭐ Selected work
@@ -585,44 +498,72 @@ Each project below has a public commit credited to this account. The links open 
 
 ## <img alt="" src="./assets/tech-arsenal.gif" width ="28"> Tech Arsenal
 
-<div align="center">
+<table>
+<tr>
+<td width="50%">
 
 ### ⚔️ Languages & Core
-<a href="https://skillicons.dev">
-  <img alt="Go, Python, JavaScript, TypeScript, Rust, C++, Java, GraphQL and Bash" src="https://skillicons.dev/icons?i=go,python,js,ts,rust,cpp,java,graphql,bash&perline=9&theme=dark" />
-</a>
+
+<picture><img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="40" height="40" alt="Python" title="Python"></picture> <picture><img src="https://skillicons.dev/icons?i=ts&amp;theme=dark" width="40" height="40" alt="TypeScript" title="TypeScript"></picture> <picture><img src="https://skillicons.dev/icons?i=js&amp;theme=dark" width="40" height="40" alt="JavaScript" title="JavaScript"></picture> <picture><img src="https://skillicons.dev/icons?i=go&amp;theme=dark" width="40" height="40" alt="Go" title="Go"></picture> <picture><img src="https://skillicons.dev/icons?i=rust&amp;theme=dark" width="40" height="40" alt="Rust" title="Rust"></picture> <picture><img src="https://skillicons.dev/icons?i=java&amp;theme=dark" width="40" height="40" alt="Java" title="Java"></picture> <picture><img src="https://skillicons.dev/icons?i=c&amp;theme=dark" width="40" height="40" alt="C" title="C"></picture> <picture><img src="https://skillicons.dev/icons?i=cpp&amp;theme=dark" width="40" height="40" alt="C++" title="C++"></picture> <picture><img src="https://skillicons.dev/icons?i=swift&amp;theme=dark" width="40" height="40" alt="Swift" title="Swift"></picture> <picture><img src="https://skillicons.dev/icons?i=dart&amp;theme=dark" width="40" height="40" alt="Dart" title="Dart"></picture> <picture><img src="https://skillicons.dev/icons?i=solidity&amp;theme=dark" width="40" height="40" alt="Solidity" title="Solidity"></picture> <picture><img src="https://skillicons.dev/icons?i=verilog&amp;theme=dark" width="40" height="40" alt="Verilog" title="Verilog"></picture> <picture><img src="https://skillicons.dev/icons?i=wasm&amp;theme=dark" width="40" height="40" alt="WebAssembly" title="WebAssembly"></picture> <picture><img src="https://skillicons.dev/icons?i=bash&amp;theme=dark" width="40" height="40" alt="Bash" title="Bash"></picture>
+
+</td>
+<td width="50%">
 
 ### 🎨 Frontend Sorcery
-<a href="https://skillicons.dev">
-  <img alt="React, Next.js, Angular, Vue, Tailwind CSS, Material UI, HTML, CSS and Sass" src="https://skillicons.dev/icons?i=react,nextjs,angular,vue,tailwind,materialui,html,css,sass&perline=9&theme=dark" />
-</a>
+
+<picture><img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="40" height="40" alt="React" title="React"></picture> <picture><img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="40" height="40" alt="Next.js" title="Next.js"></picture> <picture><img src="https://skillicons.dev/icons?i=angular&amp;theme=dark" width="40" height="40" alt="Angular" title="Angular"></picture> <picture><img src="https://skillicons.dev/icons?i=vue&amp;theme=dark" width="40" height="40" alt="Vue" title="Vue"></picture> <picture><img src="https://skillicons.dev/icons?i=threejs&amp;theme=dark" width="40" height="40" alt="Three.js" title="Three.js"></picture> <picture><img src="https://skillicons.dev/icons?i=tailwind&amp;theme=dark" width="40" height="40" alt="Tailwind CSS" title="Tailwind CSS"></picture> <picture><img src="https://skillicons.dev/icons?i=materialui&amp;theme=dark" width="40" height="40" alt="Material UI" title="Material UI"></picture> <picture><img src="https://skillicons.dev/icons?i=vite&amp;theme=dark" width="40" height="40" alt="Vite" title="Vite"></picture> <picture><img src="https://skillicons.dev/icons?i=html&amp;theme=dark" width="40" height="40" alt="HTML" title="HTML"></picture> <picture><img src="https://skillicons.dev/icons?i=css&amp;theme=dark" width="40" height="40" alt="CSS" title="CSS"></picture> <picture><img src="https://skillicons.dev/icons?i=sass&amp;theme=dark" width="40" height="40" alt="Sass" title="Sass"></picture>
+
+</td>
+</tr>
+<tr>
+<td width="50%">
 
 ### ⚙️ Backend Wizardry
-<a href="https://skillicons.dev">
-  <img alt="Node.js, NestJS, Spring, Express, GraphQL, Redis, RabbitMQ and Kafka" src="https://skillicons.dev/icons?i=nodejs,nestjs,spring,express,graphql,redis,rabbitmq,kafka&perline=8&theme=dark" />
-</a>
+
+<picture><img src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" width="40" height="40" alt="Node.js" title="Node.js"></picture> <picture><img src="https://skillicons.dev/icons?i=nestjs&amp;theme=dark" width="40" height="40" alt="NestJS" title="NestJS"></picture> <picture><img src="https://skillicons.dev/icons?i=express&amp;theme=dark" width="40" height="40" alt="Express" title="Express"></picture> <picture><img src="https://skillicons.dev/icons?i=spring&amp;theme=dark" width="40" height="40" alt="Spring" title="Spring"></picture> <picture><img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" width="40" height="40" alt="FastAPI" title="FastAPI"></picture> <picture><img src="https://skillicons.dev/icons?i=flask&amp;theme=dark" width="40" height="40" alt="Flask" title="Flask"></picture> <picture><img src="https://skillicons.dev/icons?i=graphql&amp;theme=dark" width="40" height="40" alt="GraphQL" title="GraphQL"></picture> <picture><img src="https://skillicons.dev/icons?i=kafka&amp;theme=dark" width="40" height="40" alt="Kafka" title="Kafka"></picture> <picture><img src="https://skillicons.dev/icons?i=rabbitmq&amp;theme=dark" width="40" height="40" alt="RabbitMQ" title="RabbitMQ"></picture>
+
+</td>
+<td width="50%">
+
+### 🧠 AI & Machine Learning
+
+<picture><img src="https://skillicons.dev/icons?i=pytorch&amp;theme=dark" width="40" height="40" alt="PyTorch" title="PyTorch"></picture> <picture><img src="https://skillicons.dev/icons?i=tensorflow&amp;theme=dark" width="40" height="40" alt="TensorFlow" title="TensorFlow"></picture> <picture><img src="https://skillicons.dev/icons?i=sklearn&amp;theme=dark" width="40" height="40" alt="scikit-learn" title="scikit-learn"></picture>
+
+</td>
+</tr>
+<tr>
+<td width="50%">
 
 ### 🗄️ Databases & Data
-<a href="https://skillicons.dev">
-  <img alt="PostgreSQL, MongoDB, MySQL, Redis, Elasticsearch, Firebase and Supabase" src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,redis,elasticsearch,firebase,supabase&perline=7&theme=dark" />
-</a>
+
+<picture><img src="https://skillicons.dev/icons?i=postgres&amp;theme=dark" width="40" height="40" alt="PostgreSQL" title="PostgreSQL"></picture> <picture><img src="https://skillicons.dev/icons?i=mongodb&amp;theme=dark" width="40" height="40" alt="MongoDB" title="MongoDB"></picture> <picture><img src="https://skillicons.dev/icons?i=mysql&amp;theme=dark" width="40" height="40" alt="MySQL" title="MySQL"></picture> <picture><img src="https://skillicons.dev/icons?i=redis&amp;theme=dark" width="40" height="40" alt="Redis" title="Redis"></picture> <picture><img src="https://skillicons.dev/icons?i=elasticsearch&amp;theme=dark" width="40" height="40" alt="Elasticsearch" title="Elasticsearch"></picture> <picture><img src="https://skillicons.dev/icons?i=neo4j&amp;theme=dark" width="40" height="40" alt="Neo4j" title="Neo4j"></picture> <picture><img src="https://skillicons.dev/icons?i=firebase&amp;theme=dark" width="40" height="40" alt="Firebase" title="Firebase"></picture> <picture><img src="https://skillicons.dev/icons?i=supabase&amp;theme=dark" width="40" height="40" alt="Supabase" title="Supabase"></picture>
+
+</td>
+<td width="50%">
 
 ### ☁️ Cloud & DevOps
-<a href="https://skillicons.dev">
-  <img alt="AWS, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Nginx and Linux" src="https://skillicons.dev/icons?i=aws,docker,kubernetes,terraform,jenkins,githubactions,nginx,linux&perline=8&theme=dark" />
-</a>
 
-### 🛡️ Security & Tools
-<a href="https://skillicons.dev">
-  <img alt="Git, GitHub, VS Code, Vim, PyTorch, TensorFlow, Figma and Postman" src="https://skillicons.dev/icons?i=git,github,vscode,vim,pytorch,tensorflow,figma,postman&perline=8&theme=dark" />
-</a>
+<picture><img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="40" height="40" alt="AWS" title="AWS"></picture> <picture><img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" width="40" height="40" alt="Docker" title="Docker"></picture> <picture><img src="https://skillicons.dev/icons?i=kubernetes&amp;theme=dark" width="40" height="40" alt="Kubernetes" title="Kubernetes"></picture> <picture><img src="https://skillicons.dev/icons?i=terraform&amp;theme=dark" width="40" height="40" alt="Terraform" title="Terraform"></picture> <picture><img src="https://skillicons.dev/icons?i=jenkins&amp;theme=dark" width="40" height="40" alt="Jenkins" title="Jenkins"></picture> <picture><img src="https://skillicons.dev/icons?i=githubactions&amp;theme=dark" width="40" height="40" alt="GitHub Actions" title="GitHub Actions"></picture> <picture><img src="https://skillicons.dev/icons?i=nginx&amp;theme=dark" width="40" height="40" alt="Nginx" title="Nginx"></picture> <picture><img src="https://skillicons.dev/icons?i=linux&amp;theme=dark" width="40" height="40" alt="Linux" title="Linux"></picture>
 
-### 📱 Mobile & IoT
-<a href="https://skillicons.dev">
-  <img alt="React, Flutter, Swift, Android Studio, Raspberry Pi and Arduino" src="https://skillicons.dev/icons?i=react,flutter,swift,androidstudio,raspberrypi,arduino&perline=6&theme=dark" />
-</a>
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-</div>
+### 🛠️ Tools & Testing
+
+<picture><img src="https://skillicons.dev/icons?i=git&amp;theme=dark" width="40" height="40" alt="Git" title="Git"></picture> <picture><img src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="40" height="40" alt="GitHub" title="GitHub"></picture> <picture><img src="https://skillicons.dev/icons?i=vscode&amp;theme=dark" width="40" height="40" alt="VS Code" title="VS Code"></picture> <picture><img src="https://skillicons.dev/icons?i=vim&amp;theme=dark" width="40" height="40" alt="Vim" title="Vim"></picture> <picture><img src="https://skillicons.dev/icons?i=vitest&amp;theme=dark" width="40" height="40" alt="Vitest" title="Vitest"></picture> <picture><img src="https://skillicons.dev/icons?i=postman&amp;theme=dark" width="40" height="40" alt="Postman" title="Postman"></picture> <picture><img src="https://skillicons.dev/icons?i=figma&amp;theme=dark" width="40" height="40" alt="Figma" title="Figma"></picture>
+
+</td>
+<td width="50%">
+
+### 📱 Mobile, Desktop & IoT
+
+<picture><img src="https://skillicons.dev/icons?i=flutter&amp;theme=dark" width="40" height="40" alt="Flutter" title="Flutter"></picture> <picture><img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="40" height="40" alt="React Native" title="React Native"></picture> <picture><img src="https://skillicons.dev/icons?i=androidstudio&amp;theme=dark" width="40" height="40" alt="Android Studio" title="Android Studio"></picture> <picture><img src="https://skillicons.dev/icons?i=electron&amp;theme=dark" width="40" height="40" alt="Electron" title="Electron"></picture> <picture><img src="https://skillicons.dev/icons?i=raspberrypi&amp;theme=dark" width="40" height="40" alt="Raspberry Pi" title="Raspberry Pi"></picture> <picture><img src="https://skillicons.dev/icons?i=arduino&amp;theme=dark" width="40" height="40" alt="Arduino" title="Arduino"></picture>
+
+</td>
+</tr>
+</table>
 
 ## <img alt="" src="./assets/github-analytics.gif" width="30"> GitHub Analytics
 
@@ -880,62 +821,19 @@ const projects = {
 ```
 <!--END_SECTION:waka-->
 
-## 💭 Dev Quote of the Day
+## 💭 Dev Quote of the Day & 💻 Random Dev Joke
 
-<div align="center">
-
-<img alt="Developer quote of the day" src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical&border=true"/>
-
-</div>
-
-<br/>
-
-## 💻 Random Dev Joke
-
-<div align="center">
-
-<img src="https://readme-jokes.vercel.app/api?theme=radical&hideBorder&qColor=%23F85D7F&aColor=%23F8D866" alt="Jokes Card" />
-
-</div>
+<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-quote.svg" width="100%" height="176"><img src="./docs/assets/card-quote.svg" width="49%" height="176" alt="Developer quotes, one after another"></picture>
+<picture><source media="(max-width: 767px)" srcset="./docs/assets/card-joke.svg" width="100%" height="176"><img src="./docs/assets/card-joke.svg" width="49%" height="176" alt="Developer jokes, one after another"></picture>
 
 ## 📡 Signal Transmission (Contact)
 
-[Ask a question about my projects or publications](https://github.com/ChinmayShringi/ChinmayShringi/discussions/categories/q-a)
+📍 **New York, NY** &nbsp;·&nbsp; 🚀 **Open for opportunities**
 
-<div align="center">
-
-<a href="https://chinmayshringi.web.app/" target="_blank">
-  <img src="https://img.shields.io/badge/🌐_Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio">
-</a>
-<a href="mailto:cs7810@nyu.edu" target="_blank">
-  <img src="https://img.shields.io/badge/📧_Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-</a>
-<a href="https://www.linkedin.com/in/chinmay-shringi/" target="_blank">
-  <img src="https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-</a>
-<a href="https://github.com/ChinmayShringi" target="_blank">
-  <img src="https://img.shields.io/badge/🐙_GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-</a>
-
-<br/><br/>
-
-### 📬 Quick Connect
-```javascript
-const contact = {
-  email: "cs7810@nyu.edu",
-  location: "New York, NY",
-  portfolio: "chinmayshringi.web.app",
-  availability: "Open for opportunities! 🚀"
-};
-```
-
-<br/>
-
-<i>"The only way to do great work is to love what you do." - Steve Jobs</i>
-<br/>
-<i>"Code is like humor. When you have to explain it, it's bad." - Cory House</i>
-
-</div>
+<a href="mailto:cs7810@nyu.edu" title="Email: cs7810@nyu.edu"><picture><source media="(max-width: 767px)" srcset="./docs/assets/contact-email.svg" width="100%" height="56"><img src="./docs/assets/contact-email.svg" width="49%" height="56" alt="Email: cs7810@nyu.edu"></picture></a>
+<a href="https://www.linkedin.com/in/chinmay-shringi/" title="LinkedIn: in/chinmay-shringi"><picture><source media="(max-width: 767px)" srcset="./docs/assets/contact-linkedin.svg" width="100%" height="56"><img src="./docs/assets/contact-linkedin.svg" width="49%" height="56" alt="LinkedIn: in/chinmay-shringi"></picture></a>
+<a href="https://chinmayshringi.web.app/" title="Portfolio: chinmayshringi.web.app"><picture><source media="(max-width: 767px)" srcset="./docs/assets/contact-portfolio.svg" width="100%" height="56"><img src="./docs/assets/contact-portfolio.svg" width="49%" height="56" alt="Portfolio: chinmayshringi.web.app"></picture></a>
+<a href="https://github.com/ChinmayShringi/ChinmayShringi/discussions/categories/q-a" title="Ask a question about my projects or publications"><picture><source media="(max-width: 767px)" srcset="./docs/assets/contact-question.svg" width="100%" height="56"><img src="./docs/assets/contact-question.svg" width="49%" height="56" alt="Ask a question about my projects or publications"></picture></a>
 
 ## 🤝 Let's Build Something Amazing!
 
