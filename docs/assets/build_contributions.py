@@ -62,7 +62,6 @@ DESCRIBED_ELSEWHERE = {"bblackheart013", "BMG2001nyu", "rahilsinghi", "sariyariz
 
 # Repository names that say nothing without their owner.
 GENERIC_NAMES = {"cli", "js-sdk", "js-sdk-contrib", "mcp-server", "openapi", "rust-sdk-contrib", "sidecar", "test", "tools"}
-PALE_LOGOS = {"dora-rs"}  # Transparent logos in light colors need a dark tile.
 FULL_WIDTH_FROM = 5  # A group with this many repositories gets a row of its own.
 CARDS_PER_ROW = 3
 GRID = 6  # Table columns. One, two or three cards can share them evenly.
@@ -83,7 +82,7 @@ TILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org
   </style>
   <clipPath id="round"><rect x="18" y="18" width="60" height="60" rx="13"/></clipPath>
   <g class="logo" clip-path="url(#round)">
-    <rect x="18" y="18" width="60" height="60" fill="{backing}"/>
+    <rect x="18" y="18" width="60" height="60" fill="#fff"/>
     <image x="18" y="18" width="60" height="60" xlink:href="data:{kind};base64,{data}"/>
   </g>
   <path class="corner" style="--x:4px;--y:4px" d="M4 16V8a4 4 0 0 1 4-4h8"/>
@@ -144,7 +143,7 @@ def cell(name, owners, repositories, cards_in_row):
     count = f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
     query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
     return f"""<td align="center" valign="top" width="{100 // cards_in_row}%" colspan="{GRID // cards_in_row}">
-<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{escape(name)}: {count}"><img src="./docs/assets/{tile_name(name)}" width="84" alt="{escape(name)} logo"></a>
+<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{escape(name)}: {count}"><img src="./docs/assets/{tile_name(name)}" width="72" alt="{escape(name)} logo"></a>
 <br><b>{escape(name)}</b><br>
 {chips(repositories)}
 </td>"""
@@ -195,8 +194,7 @@ def write_tiles():
         for index, (name, avatar, _) in enumerate(groups):
             with urlopen(f"https://avatars.githubusercontent.com/u/{avatar}?s=120&v=4", timeout=20) as response:
                 kind, data = response.headers["Content-Type"], b64encode(response.read()).decode()
-            backing = "#161b22" if name in PALE_LOGOS else "#fff"
-            tile = TILE.format(backing=backing, name=escape(name), kind=kind, data=data, delay=0.6 * index)
+            tile = TILE.format(name=escape(name), kind=kind, data=data, delay=0.6 * index)
             (OUT / tile_name(name)).write_text(tile, encoding="utf-8")
 
 
