@@ -44,6 +44,7 @@ blockquote { margin-inline: 0; padding-left: 0.9rem; border-left: 3px solid #695
 table { max-width: 100%; border-spacing: 0; border-collapse: collapse; }
 td, th { padding: 0.58rem 0.78rem; border: 1px solid var(--border); vertical-align: top; }
 th { background: var(--surface-raised); }
+td:has(> img[alt$=" logo"]) { overflow-wrap: break-word; }
 table:not(:has(td[width="50%"])) tbody tr:nth-child(even) { background: var(--surface); }
 td h3:first-child { margin-top: 0.35rem; }
 #research-publications { scroll-margin-top: 1.25rem; }
