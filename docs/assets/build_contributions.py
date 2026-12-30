@@ -189,7 +189,7 @@ def banners(groups, repositories, stars, first_open=False):
     for index, ((name, *_), own) in enumerate(in_groups(groups, repositories)):
         is_open = first_open and index == 0
         # GitHub links a plain image to its file, so a click would leave the page. It leaves a picture alone.
-        banner = f'<picture><img src="./docs/assets/{banner_name(name)}" width="95%" height="56" alt="{escape(name)}, {count_text(own)}"></picture>'
+        banner = f'<picture><img src="./docs/assets/{banner_name(name)}" width="95%" height="56" align="absmiddle" alt="{escape(name)}, {count_text(own)}"></picture>'
         blocks.append(fold(banner, expandable_chips(own, stars) if is_open else chips(own), is_open))
     return "\n\n".join(blocks)
 

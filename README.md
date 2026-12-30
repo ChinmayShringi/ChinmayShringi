@@ -85,7 +85,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <details open><summary><h3>🏢 Companies</h3></summary>
 <br>
 
-<details open><summary><picture><img src="./docs/assets/banner-google.svg" width="95%" height="56" alt="Google, 51 repositories"></picture></summary>
+<details open><summary><picture><img src="./docs/assets/banner-google.svg" width="95%" height="56" align="absmiddle" alt="Google, 51 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/angular/angular-cli/pulls?q=is%3Apr+author%3AChinmayShringi" title="angular/angular-cli&#10;&#10;• fix(@angular/cli): return all required list_projects fields when no workspace is found"><code>angular-cli</code></a>
@@ -148,7 +148,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-nvidia.svg" width="95%" height="56" alt="NVIDIA, 23 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-nvidia.svg" width="95%" height="56" align="absmiddle" alt="NVIDIA, 23 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/NVIDIA/aicr/pulls?q=is%3Apr+author%3AChinmayShringi" title="NVIDIA/aicr&#10;&#10;• fix(assess): keep registry scans off node-provided images"><code>aicr</code></a>
@@ -177,7 +177,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-amazon-web-services.svg" width="95%" height="56" alt="Amazon Web Services, 7 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-amazon-web-services.svg" width="95%" height="56" align="absmiddle" alt="Amazon Web Services, 7 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/aws/aws-cdk/pulls?q=is%3Apr+author%3AChinmayShringi" title="aws/aws-cdk&#10;&#10;• fix(ec2): gp3 volumes smaller than 6 GiB reject the baseline of 3,000 IOPS"><code>aws-cdk</code></a>
@@ -190,7 +190,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-openai.svg" width="95%" height="56" alt="OpenAI, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-openai.svg" width="95%" height="56" align="absmiddle" alt="OpenAI, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/openai/codex-security/pulls?q=is%3Apr+author%3AChinmayShringi" title="openai/codex-security&#10;&#10;• fix(dependency-trace): find packages in Dockerfile.prod and similar files"><code>codex-security</code></a>
@@ -198,7 +198,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-red-hat.svg" width="95%" height="56" alt="Red Hat, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-red-hat.svg" width="95%" height="56" align="absmiddle" alt="Red Hat, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/quay/claircore/pulls?q=is%3Apr+author%3AChinmayShringi" title="quay/claircore&#10;&#10;• osv: return known updaters when ecosystem list is unmodified"><code>claircore</code></a>
@@ -206,63 +206,63 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-amd.svg" width="95%" height="56" alt="AMD, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-amd.svg" width="95%" height="56" align="absmiddle" alt="AMD, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/amd/gaia/pulls?q=is%3Apr+author%3AChinmayShringi" title="amd/gaia&#10;&#10;• docs(gaia): describe allowed_paths as a limit in the GAIA guide"><code>gaia</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-anthropic.svg" width="95%" height="56" alt="Anthropic, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-anthropic.svg" width="95%" height="56" align="absmiddle" alt="Anthropic, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/anthropics/buffa/pulls?q=is%3Apr+author%3AChinmayShringi" title="anthropics/buffa&#10;&#10;• codegen: let enum values be named v, e, val or value"><code>buffa</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-docker.svg" width="95%" height="56" alt="Docker, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-docker.svg" width="95%" height="56" align="absmiddle" alt="Docker, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/docker/buildx/pulls?q=is%3Apr+author%3AChinmayShringi" title="docker/buildx&#10;&#10;• bake: keep target ssh when the definition is remote"><code>buildx</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-github.svg" width="95%" height="56" alt="GitHub, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-github.svg" width="95%" height="56" align="absmiddle" alt="GitHub, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/github/squad/pulls?q=is%3Apr+author%3AChinmayShringi" title="github/squad&#10;&#10;• test(ci): fail or skip when the sitemap build or a workflow file is missing"><code>squad</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-ibm.svg" width="95%" height="56" alt="IBM, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-ibm.svg" width="95%" height="56" align="absmiddle" alt="IBM, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/carbon-design-system/carbon-components-svelte/pulls?q=is%3Apr+author%3AChinmayShringi" title="carbon-design-system/carbon-components-svelte&#10;&#10;• fix(code-snippet): name the inline copy button after its code"><code>carbon-components-svelte</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-langchain.svg" width="95%" height="56" alt="LangChain, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-langchain.svg" width="95%" height="56" align="absmiddle" alt="LangChain, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/langchain-ai/langchain-google/pulls?q=is%3Apr+author%3AChinmayShringi" title="langchain-ai/langchain-google&#10;&#10;• fix(genai): guess MIME type for GCS URIs in content blocks"><code>langchain-google</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-microsoft.svg" width="95%" height="56" alt="Microsoft, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-microsoft.svg" width="95%" height="56" align="absmiddle" alt="Microsoft, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/microsoft/regorus/pulls?q=is%3Apr+author%3AChinmayShringi" title="microsoft/regorus&#10;&#10;• fix(builtins): apply sprintf width, precision and hex verbs to strings like OPA"><code>regorus</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-netflix.svg" width="95%" height="56" alt="Netflix, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-netflix.svg" width="95%" height="56" align="absmiddle" alt="Netflix, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/Netflix/sureal/pulls?q=is%3Apr+author%3AChinmayShringi" title="Netflix/sureal&#10;&#10;• Skip missing votes in to_pc_dataset"><code>sureal</code></a>
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-rapid7.svg" width="95%" height="56" alt="Rapid7, 1 repository"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-rapid7.svg" width="95%" height="56" align="absmiddle" alt="Rapid7, 1 repository"></picture></summary>
 <br>
 
 <a href="https://github.com/rapid7/metasploit-framework/pulls?q=is%3Apr+author%3AChinmayShringi" title="rapid7/metasploit-framework&#10;&#10;• Print disabled MikroTik PPP clients as disabled"><code>metasploit-framework</code></a>
@@ -274,7 +274,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 <details><summary><h3>🤝 Foundations and communities</h3></summary>
 <br>
 
-<details><summary><picture><img src="./docs/assets/banner-cloud-native-computing-foundation.svg" width="95%" height="56" alt="Cloud Native Computing Foundation, 25 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-cloud-native-computing-foundation.svg" width="95%" height="56" align="absmiddle" alt="Cloud Native Computing Foundation, 25 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/cedar-policy/cedar-go/pulls?q=is%3Apr+author%3AChinmayShringi" title="cedar-policy/cedar-go&#10;&#10;• internal/scanner: accept raw newlines in string literals"><code>cedar-go</code></a>
@@ -305,7 +305,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-bazel-contrib.svg" width="95%" height="56" alt="Bazel Contrib, 7 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-bazel-contrib.svg" width="95%" height="56" align="absmiddle" alt="Bazel Contrib, 7 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/bazel-contrib/bazel-gazelle/pulls?q=is%3Apr+author%3AChinmayShringi" title="bazel-contrib/bazel-gazelle&#10;&#10;• language/proto: avoid duplicate rule names for dotted files in file mode"><code>bazel-gazelle</code></a>
@@ -318,7 +318,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-nyu-secure-systems-lab.svg" width="95%" height="56" alt="NYU Secure Systems Lab, 4 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-nyu-secure-systems-lab.svg" width="95%" height="56" align="absmiddle" alt="NYU Secure Systems Lab, 4 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/Lind-Project/lind-docs/pulls?q=is%3Apr+author%3AChinmayShringi" title="Lind-Project/lind-docs&#10;&#10;• feat: update readme file"><code>lind-docs</code></a>
@@ -328,7 +328,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-onebusaway.svg" width="95%" height="56" alt="OneBusAway, 3 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-onebusaway.svg" width="95%" height="56" align="absmiddle" alt="OneBusAway, 3 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/OneBusAway/go-gtfs/pulls?q=is%3Apr+author%3AChinmayShringi" title="OneBusAway/go-gtfs&#10;&#10;• Keep booking rules with unusable notice durations&#10;• Document that invalid booking durations are cleared&#10;• Compare the remaining trip and stop time fields in diff-static&#10;and 1 more"><code>go-gtfs</code></a>
@@ -337,7 +337,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-owasp.svg" width="95%" height="56" alt="OWASP, 3 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-owasp.svg" width="95%" height="56" align="absmiddle" alt="OWASP, 3 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/OWASP/DockSec/pulls?q=is%3Apr+author%3AChinmayShringi" title="OWASP/DockSec&#10;&#10;• fix(autofix): leave an explicit USER root alone in --fix"><code>DockSec</code></a>
@@ -346,7 +346,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-apache-software-foundation.svg" width="95%" height="56" alt="Apache Software Foundation, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-apache-software-foundation.svg" width="95%" height="56" align="absmiddle" alt="Apache Software Foundation, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/apache/arrow-rs/pulls?q=is%3Apr+author%3AChinmayShringi" title="apache/arrow-rs&#10;&#10;• feat(arrow-avro): expose custom file metadata through `HeaderInfo`"><code>arrow-rs</code></a>
@@ -354,7 +354,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-d-language.svg" width="95%" height="56" alt="D Language, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-d-language.svg" width="95%" height="56" align="absmiddle" alt="D Language, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/dlang/dmd/pulls?q=is%3Apr+author%3AChinmayShringi" title="dlang/dmd&#10;&#10;• Fix #24788 - [REG 2.064] x86-64 switch jump table drops the upper 32 bits of a ulong"><code>dmd</code></a>
@@ -362,7 +362,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-dora-rs.svg" width="95%" height="56" alt="dora-rs, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-dora-rs.svg" width="95%" height="56" align="absmiddle" alt="dora-rs, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/dora-rs/dora/pulls?q=is%3Apr+author%3AChinmayShringi" title="dora-rs/dora&#10;&#10;• fix(examples): decode dora/logs entries in the log-aggregator viewer"><code>dora</code></a>
@@ -370,7 +370,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-juliaai.svg" width="95%" height="56" alt="JuliaAI, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-juliaai.svg" width="95%" height="56" align="absmiddle" alt="JuliaAI, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/JuliaAI/Imbalance.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="JuliaAI/Imbalance.jl&#10;&#10;• Accept integers in a dictionary of ratios"><code>Imbalance.jl</code></a>
@@ -378,7 +378,7 @@ Projects I have sent pull requests to, with <a href="https://github.com/search?t
 
 </details>
 
-<details><summary><picture><img src="./docs/assets/banner-sciml.svg" width="95%" height="56" alt="SciML, 2 repositories"></picture></summary>
+<details><summary><picture><img src="./docs/assets/banner-sciml.svg" width="95%" height="56" align="absmiddle" alt="SciML, 2 repositories"></picture></summary>
 <br>
 
 <a href="https://github.com/SciML/Sundials.jl/pulls?q=is%3Apr+author%3AChinmayShringi" title="SciML/Sundials.jl&#10;&#10;• Save the solver&#x27;s own state when reinit! gets a view of it"><code>Sundials.jl</code></a>
