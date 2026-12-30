@@ -6,12 +6,15 @@ The GitHub README loads its activity cards from `docs/assets/` and its GIFs from
 
 ```bash
 python3 docs/assets/build_github_stats.py
+python3 docs/assets/build_contributions.py
 python3 -m unittest discover -s docs/assets -p 'test_*.py'
 ```
 
 The language chart counts the primary language of each public, non-fork repository owned by the account. The peer review count is the number of distinct PRs reviewed in other owners' public repositories, excluding the account owner's own PRs.
 
 To refresh the two snake images, check out [Platane/snk v3.5.0](https://github.com/Platane/snk/tree/d8f6715049803e982ee5ff501b6b9b7d5deeb09b), run `bun install --frozen-lockfile --ignore-scripts` in that checkout, and pass its directory to `bun docs/assets/build_snake.mjs /path/to/snk` from this repository. The script checks the generator revision and reads the public contribution calendar without credentials.
+
+`build_contributions.py` rewrites the README part between the `contributed-repositories` comments: the company and community tables and the list of other projects. Closed pull requests and private repositories are left out. To give an owner its own row, add it to `COMPANIES` or `COMMUNITIES` in the script.
 
 Edit the project directory between the `public-contributions:start` and `public-contributions:end` HTML comments in the root README. The site build also publishes this section at `/contributions`. Refresh the dated totals when updating the directory, rebuild the site, and check the four images and the directory on the public deployment.
 
