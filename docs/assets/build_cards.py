@@ -36,10 +36,10 @@ CONTACTS = [
      '<path d="M9 10h18a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 27 23H17l-5 4.5V23H9a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 9 10z"/><path d="M13 16.5h10"/>'),
 ]
 
-SLIDES = """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="176" role="img" aria-labelledby="title">
+SLIDES = """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="160" role="img" aria-labelledby="title">
   <title id="title">{title}</title>
   <style>
-    .card {{ position: relative; height: 176px; font-family: {font}; }}
+    .card {{ position: relative; height: 160px; font-family: {font}; }}
     .label {{ position: absolute; top: 16px; left: 24px; color: {color}; font-size: 14px; font-weight: 600; }}
     .slide {{ position: absolute; top: 48px; left: 24px; right: 20px; opacity: 0; animation: show {total}s infinite; }}
     .slide p {{ margin: 0 0 8px; color: #f0f6fc; font-size: 17px; line-height: 1.4; }}
@@ -49,9 +49,9 @@ SLIDES = """<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="176" ro
     @media (max-width: 330px) {{ .slide p {{ font-size: 15px; }} .slide .second {{ font-size: 14px; }} }}
     @media (prefers-reduced-motion: reduce) {{ .slide {{ animation: none; }} .s0 {{ opacity: 1; }} }}
   </style>
-  <rect width="100%" height="176" fill="#161b22"/>
-  <rect width="5" height="176" fill="{color}"/>
-  <foreignObject width="100%" height="176">
+  <rect width="100%" height="160" fill="#161b22"/>
+  <rect width="5" height="160" fill="{color}"/>
+  <foreignObject width="100%" height="160">
     <div xmlns="http://www.w3.org/1999/xhtml" class="card">
       <div class="label">{title}</div>
 {slides}
