@@ -1,19 +1,28 @@
-"""Refresh the README list of repositories with my pull requests, using an authenticated GitHub CLI."""
+"""Refresh the README wall of contributed repositories and its logo tiles, using an authenticated GitHub CLI.
 
+GitHub removes styles and scripts from a README. The tiles are therefore animated SVG files, and
+the text shown when hovering a repository comes from the title attribute of its link.
+"""
+
+from base64 import b64encode
 from collections import defaultdict
 from datetime import date
 from html import escape
 import json
 from pathlib import Path
+import re
 import subprocess
+from urllib.parse import quote
+from urllib.request import urlopen
 
 
 ACCOUNT = "ChinmayShringi"
-README = Path(__file__).resolve().parents[2] / "README.md"
+OUT = Path(__file__).resolve().parent
+README = OUT.parents[1] / "README.md"
 START = "<!-- contributed-repositories:start -->"
 END = "<!-- contributed-repositories:end -->"
 
-# Name, GitHub avatar id for the logo, GitHub owners. Repositories of the first owner are shown by short name.
+# Name, GitHub avatar id for the logo, GitHub owners.
 COMPANIES = (
     ("Google", 1342004, ("google", "angular", "ChromeDevTools", "cloudspannerecosystem", "dart-lang", "firebase",
                          "golang", "google-ai-edge", "google-deepmind", "googleads", "googleapis", "GoogleChrome",
@@ -51,9 +60,36 @@ COMMUNITIES = (
 # Team and hackathon projects, which the README describes in its own tables.
 DESCRIBED_ELSEWHERE = {"bblackheart013", "BMG2001nyu", "rahilsinghi", "sariyarizwan", "spotlight-security-ai", "zwangsyc"}
 
+# Repository names that say nothing without their owner.
+GENERIC_NAMES = {"cli", "js-sdk", "js-sdk-contrib", "mcp-server", "openapi", "rust-sdk-contrib", "sidecar", "test", "tools"}
+FULL_WIDTH_FROM = 12  # A group with this many repositories gets a row of its own.
+COLUMNS = 3
+TOOLTIP_TITLES = 3
+
 QUERY = """query($endCursor: String) { user(login: "%s") { pullRequests(first: 100, after: $endCursor) {
   pageInfo { hasNextPage endCursor }
-  nodes { state repository { nameWithOwner isPrivate } } } } }""" % ACCOUNT
+  nodes { title state repository { nameWithOwner isPrivate } } } } }""" % ACCOUNT
+
+TILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">{name}</title>
+  <style>
+    .corner {{ fill: none; stroke: #6e7681; stroke-width: 2.5; stroke-linecap: round; animation: focus 9s {delay:.2f}s infinite; }}
+    .logo {{ transform-origin: 48px 48px; animation: lift 9s {delay:.2f}s infinite; }}
+    @keyframes focus {{ 0%, 12%, 100% {{ stroke: #6e7681; transform: none; }} 3%, 8% {{ stroke: #f85d7f; transform: translate(var(--x), var(--y)); }} }}
+    @keyframes lift {{ 0%, 12%, 100% {{ transform: none; }} 3%, 8% {{ transform: scale(1.07); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .corner, .logo {{ animation: none; }} }}
+  </style>
+  <clipPath id="round"><rect x="18" y="18" width="60" height="60" rx="13"/></clipPath>
+  <g class="logo" clip-path="url(#round)">
+    <rect x="18" y="18" width="60" height="60" fill="#fff"/>
+    <image x="18" y="18" width="60" height="60" xlink:href="data:{kind};base64,{data}"/>
+  </g>
+  <path class="corner" style="--x:4px;--y:4px" d="M4 16V8a4 4 0 0 1 4-4h8"/>
+  <path class="corner" style="--x:-4px;--y:4px" d="M80 4h8a4 4 0 0 1 4 4v8"/>
+  <path class="corner" style="--x:-4px;--y:-4px" d="M92 80v8a4 4 0 0 1-4 4h-8"/>
+  <path class="corner" style="--x:4px;--y:-4px" d="M16 92H8a4 4 0 0 1-4-4v-8"/>
+</svg>
+"""
 
 
 def fetch_pull_requests():
@@ -62,66 +98,105 @@ def fetch_pull_requests():
     return [node for page in json.loads(result.stdout) for node in page["data"]["user"]["pullRequests"]["nodes"]]
 
 
-def count_by_repository(pull_requests):
-    """Merged and open counts for public repositories of other owners. Closed pull requests are left out."""
-    counts = defaultdict(lambda: {"MERGED": 0, "OPEN": 0})
+def public_contributions(pull_requests):
+    """Merged and open pull requests to public repositories of other owners, merged ones first."""
+    kept = [pull_request for pull_request in pull_requests
+            if not pull_request["repository"]["isPrivate"] and pull_request["state"] != "CLOSED"
+            and owner_of(pull_request["repository"]["nameWithOwner"]).lower() != ACCOUNT.lower()]
+    return sorted(kept, key=lambda pull_request: pull_request["state"] != "MERGED")
+
+
+def titles_by_repository(pull_requests):
+    titles = defaultdict(list)
     for pull_request in pull_requests:
-        repository = pull_request["repository"]
-        name = repository["nameWithOwner"]
-        if repository["isPrivate"] or name.split("/")[0].lower() == ACCOUNT.lower() or pull_request["state"] == "CLOSED":
-            continue
-        counts[name][pull_request["state"]] += 1
-    return dict(counts)
+        titles[pull_request["repository"]["nameWithOwner"]].append(pull_request["title"])
+    return dict(titles)
 
 
-def links(repositories, state, main_owner=None):
-    found = []
-    for name, counts in repositories.items():
-        if not counts[state]:
-            continue
-        owner, short = name.split("/")
-        label = short if owner == main_owner else name
-        times = f" ({counts[state]})" if counts[state] > 1 else ""
-        found.append((label.lower(), f"[{label}](https://github.com/{name}/pulls?q=is%3Apr+author%3A{ACCOUNT}){times}"))
-    return " · ".join(link for _, link in sorted(found))
+def owner_of(repository):
+    return repository.split("/")[0]
 
 
-def total(repositories, state):
-    return sum(counts[state] for counts in repositories.values())
+def tile_name(group):
+    return "logo-" + re.sub(r"[^a-z0-9]+", "-", group.lower()) + ".svg"
 
 
-def table(heading, groups, repositories):
-    rows = []
-    for name, avatar, owners in groups:
-        own = {repo: counts for repo, counts in repositories.items() if repo.split("/")[0] in owners}
-        if own:
-            logo = f'<img src="https://avatars.githubusercontent.com/u/{avatar}?s=96&v=4" width="48" height="48" alt="{escape(name)} logo">'
-            cells = [links(own, state, owners[0]) or "-" for state in ("MERGED", "OPEN")]
-            rows.append((-total(own, "MERGED"), -total(own, "OPEN"), name.lower(), f"| {logo}<br>**{name}** | {cells[0]} | {cells[1]} |"))
-    return "\n".join([f"| {heading} | Merged | In review |", "| :---: | --- | --- |", *(row for *_, row in sorted(rows))])
+def attribute(lines):
+    return "&#10;".join(escape(line.replace(chr(0x2014), "-")) for line in lines)
 
 
-def render(repositories, today):
+def chip(repository, titles):
+    short = repository.split("/")[1]
+    label = repository if short in GENERIC_NAMES else short
+    more = [f"and {len(titles) - TOOLTIP_TITLES} more"] if len(titles) > TOOLTIP_TITLES else []
+    hint = attribute([repository, "", *("• " + title for title in titles[:TOOLTIP_TITLES]), *more])
+    url = f"https://github.com/{repository}/pulls?q=is%3Apr+author%3A{ACCOUNT}"
+    return label.lower(), f'<a href="{url}" title="{hint}"><code>{escape(label)}</code></a>'
+
+
+def chips(repositories):
+    return "\n".join(link for _, link in sorted(chip(*item) for item in repositories.items()))
+
+
+def cell(name, owners, repositories, span):
+    count = f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
+    query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
+    width = "100%" if span == COLUMNS else f"{100 * span // COLUMNS}%"
+    return f"""<td align="center" valign="top" width="{width}" colspan="{span}">
+<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{escape(name)}: {count}"><img src="./docs/assets/{tile_name(name)}" width="84" alt="{escape(name)} logo"></a>
+<br><b>{escape(name)}</b><br>
+{chips(repositories)}
+</td>"""
+
+
+def wall(groups, repositories):
+    """Large groups on rows of their own, then the others side by side. The last row is always filled."""
+    found = [(name, owners, {repo: titles for repo, titles in repositories.items() if owner_of(repo) in owners})
+             for name, _, owners in groups]
+    found = sorted((group for group in found if group[2]), key=lambda group: (-len(group[2]), group[0].lower()))
+    large = [group for group in found if len(group[2]) >= FULL_WIDTH_FROM]
+    small = found[len(large):]
+    rows = [[cell(*group, COLUMNS)] for group in large]
+    for start in range(0, len(small), COLUMNS):
+        row = small[start:start + COLUMNS]
+        rows.append([cell(*group, 1) for group in row[:-1]] + [cell(*row[-1], COLUMNS - len(row) + 1)])
+    return "<table>\n" + "\n".join("<tr>\n" + "\n".join(row) + "\n</tr>" for row in rows) + "\n</table>"
+
+
+def render(pull_requests, today):
+    repositories = titles_by_repository(pull_requests)
     grouped = {owner for _, _, owners in COMPANIES + COMMUNITIES for owner in owners}
-    others = {repo: counts for repo, counts in repositories.items()
-              if repo.split("/")[0] not in grouped | DESCRIBED_ELSEWHERE}
-    search = f"https://github.com/search?type=pullrequests&q=is%3Apr+is%3Apublic+author%3A{ACCOUNT}+-user%3A{ACCOUNT}+is%3A"
-    as_of = f"{today:%B} {today.day}, {today.year}"
-    return f"""Across public repositories owned by others, {total(repositories, "MERGED")} of my pull requests were merged as of {as_of}, and {total(repositories, "OPEN")} more are in review. A number in brackets counts the pull requests in that repository. [Merged]({search}merged) · [In review]({search}open)
+    others = {repo: titles for repo, titles in repositories.items()
+              if owner_of(repo) not in grouped | DESCRIBED_ELSEWHERE}
+    merged = sum(pull_request["state"] == "MERGED" for pull_request in pull_requests)
+    search = f"https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3A{ACCOUNT}+-user%3A{ACCOUNT}"
+    return f"""<div align="center">
 
-### Companies
+Projects I have sent pull requests to, with <a href="{search}"><b>{merged} merged</b></a> as of {today:%B} {today.day}, {today.year}.
+<br>Hover over a repository to see what I worked on, or click it to open the pull requests.
 
-{table("Company", COMPANIES, repositories)}
+### 🏢 Companies
 
-### Foundations and communities
+{wall(COMPANIES, repositories)}
 
-{table("Community", COMMUNITIES, repositories)}
+### 🤝 Foundations and communities
 
-### More open-source projects
+{wall(COMMUNITIES, repositories)}
 
-**Merged.** {links(others, "MERGED")}
+### 📦 More projects
 
-**In review.** {links(others, "OPEN")}"""
+{chips(others)}
+
+</div>"""
+
+
+def write_tiles():
+    for groups in (COMPANIES, COMMUNITIES):
+        for index, (name, avatar, _) in enumerate(groups):
+            with urlopen(f"https://avatars.githubusercontent.com/u/{avatar}?s=120&v=4", timeout=20) as response:
+                kind, data = response.headers["Content-Type"], b64encode(response.read()).decode()
+            tile = TILE.format(name=escape(name), kind=kind, data=data, delay=0.6 * index)
+            (OUT / tile_name(name)).write_text(tile, encoding="utf-8")
 
 
 def replace_section(readme, section):
@@ -132,7 +207,8 @@ def replace_section(readme, section):
 
 
 def main():
-    section = render(count_by_repository(fetch_pull_requests()), date.today())
+    write_tiles()
+    section = render(public_contributions(fetch_pull_requests()), date.today())
     README.write_text(replace_section(README.read_text(encoding="utf-8"), section), encoding="utf-8")
 
 

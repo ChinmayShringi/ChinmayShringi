@@ -14,7 +14,7 @@ The language chart counts the primary language of each public, non-fork reposito
 
 To refresh the two snake images, check out [Platane/snk v3.5.0](https://github.com/Platane/snk/tree/d8f6715049803e982ee5ff501b6b9b7d5deeb09b), run `bun install --frozen-lockfile --ignore-scripts` in that checkout, and pass its directory to `bun docs/assets/build_snake.mjs /path/to/snk` from this repository. The script checks the generator revision and reads the public contribution calendar without credentials.
 
-`build_contributions.py` rewrites the README part between the `contributed-repositories` comments: the company and community tables and the list of other projects. Closed pull requests and private repositories are left out. To give an owner its own row, add it to `COMPANIES` or `COMMUNITIES` in the script.
+`build_contributions.py` rewrites the README part between the `contributed-repositories` comments and the `logo-*.svg` tiles it uses. Closed pull requests and private repositories are left out. To give an owner its own card, add it to `COMPANIES` or `COMMUNITIES` in the script. The text shown on hover is the title of up to three pull requests.
 
 Edit the project directory between the `public-contributions:start` and `public-contributions:end` HTML comments in the root README. The site build also publishes this section at `/contributions`. Refresh the dated totals when updating the directory, rebuild the site, and check the four images and the directory on the public deployment.
 

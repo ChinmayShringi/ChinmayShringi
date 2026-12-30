@@ -44,7 +44,15 @@ blockquote { margin-inline: 0; padding-left: 0.9rem; border-left: 3px solid #695
 table { max-width: 100%; border-spacing: 0; border-collapse: collapse; }
 td, th { padding: 0.58rem 0.78rem; border: 1px solid var(--border); vertical-align: top; }
 th { background: var(--surface-raised); }
-td:has(> img[alt$=" logo"]) { overflow-wrap: break-word; }
+/* Contributed repositories: a pink and yellow fill rises behind a name, and a company card lights up. */
+a:has(> code) { display: inline-block; margin: 0.16rem 0.08rem; text-decoration: none; }
+a > code { display: block; padding: 0.2em 0.55em; border: 1px solid var(--border); border-radius: 0.35em; background: linear-gradient(100deg, #f85d7f, #f8d866) no-repeat 0 100% / 100% 0 var(--surface); transition: background-size 0.18s ease-out, color 0.12s; }
+a:is(:hover, :focus-visible) > code { color: var(--canvas); border-color: #f8a072; background-size: 100% 100%; }
+td:has(> a > img[alt$=" logo"]) { transition: background-color 0.18s; }
+td:has(> a > img[alt$=" logo"]):hover { background: var(--surface-raised); }
+a > img[alt$=" logo"] { transition: transform 0.18s ease-out; }
+a:is(:hover, :focus-visible) > img[alt$=" logo"] { transform: scale(1.1); }
+@media (prefers-reduced-motion: reduce) { a > code, a > img[alt$=" logo"] { transition: none; } }
 table:not(:has(td[width="50%"])) tbody tr:nth-child(even) { background: var(--surface); }
 td h3:first-child { margin-top: 0.35rem; }
 #research-publications { scroll-margin-top: 1.25rem; }
