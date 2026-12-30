@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">LangChain, 1 repository</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 6.0s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#7fc8ff"/>
+  <rect width="5" height="56" fill="#7fc8ff"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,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"/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">LangChain</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">1 repository</text>
+</svg>

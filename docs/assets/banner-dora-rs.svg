@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">dora-rs, 2 repositories</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 4.2s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#8ab4f8"/>
+  <rect width="5" height="56" fill="#8ab4f8"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAAEmElEQVR4nOyaW1PbRhTH/5It2Ug2tsEEY8rFpE2TJtM+dPr9v0MnaXMZSDEBjIkwvtuStds58q4EAsGk7UuTc1bDWKvVot/uuezDPy+lxLdkpv7BwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwAzMwLeB8/rH/XY1wHiGagllR3d93cC9Ibo95HNfDzDH8DcYw6Mp/ABW/iE39gOKbSlRsOEWdW/UQoHFAqZJMyxCDCeQkrKAGTmTkBhPESzU/IsQYQjLgmno9x8zIREE6flXXYo7ANM5XQDsPErOY8AzH3+dozdUt7Uy7sohwhDtLi57CIXqqZSw34Cjsa+H+PAJtRIa6zg8xTwgmN9eqKX8eIbRVI0sO/RoMMHPT5PXH7XZHL8fYtXBXgPvTzDzqffXHxFI+nhvgFjDUVrBDzso2hnAfoA3R/AXWCmgVoYQ8Aa0FTctFHjzkfbWtlCvwDDRH9H1+ggvW3BX1DApMQvwtg1IchOnQBsymtL8QqLi0tqHIa3sPFCvfFGTEkGIP4/JO8oOOYtt0YcNxuRu6xUYBiYzXA/pEZAB3L4g2loZz3aU++1s4o8ITw9Bu0O3lRKe76oxAI5OcdHD4RletZJOKmYunu0qTwsFDROStqVZV2NawOtDDKfpYIldIG5342syI6f45XuFJAQGY+p/eYCc/gYhku9JAwsJrw8DeLqdDMrnaNNiYCEITErsbd6aaH+LfGE8xfUIa6uq05A4aCpagB6NZ+RdMe3yyukBsY2meNfWN9pqZTzf0zfa9hvJBpomcYYC55/R3FAZ4eZHpoHnPkKJUjGZ4q5NfQoPK5e4bvzPKi4xT2YJcLGAYkGPACbRpq26+j7bCjYaa/pG290INw1USvomas06Trp0dTysVbBZS3/nLWDaEyQbcm8TInvZ8spvY7Mt/StqizDz3VRzi2g19U22FW6nIgDfPUHZpR2+HuLiiq7tOnYb+nEK2DBUln7A7DwlbX9BxSC1NH5wD+RNWzqO/+D8/75VXMqI8wBnl+hc4fQzquW0W6k1L9q0vfMgqUlxPtQ/qeQ60bp2r9K0/RElxtX76l5cgZaR7C8y5/+vrGCRj2ytq9ypu28DA1Q2AXw4oey1dOBujyJzGeHREOxt0d92F+eecuBxlGOEpMBzV7LXvkThLSTeHtPBA6CC1+6gH6XWf1acbloYUk1eJuplBM3mKtTvd2kA208wmtAmvD+B+QkiKt8bVVxeE55toVmn+tzaovq+vExDDVsrY3dTT5RhB00KmfGUjg3xi5s1yvzvjvFTK+17X2TegPbJ6xNhLqeOD06BDguZwCbwYp9ivdsjL7Ut2vONKjaq6HhJGWys07Gh49GZUUis2Nio0ZjYChbqVTq9pMzK49UBTi9xNaADg1OM0oxDs3n9h7wjZTmT5reTD6f2pEbZ1OvTeSMUNFutRDt0t+wZrKZlNS2raVlNy2paVtOympbVtKymZTUtq2lZTctqWlbTspqW1bSspmU1LatpWU3LalpW07KaltW0rKZlNS2raVlNG6lpGZiBGfj/Dfz3AAD/q2+rOU/qAAAAAElFTkSuQmCC"/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">dora-rs</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">2 repositories</text>
+</svg>

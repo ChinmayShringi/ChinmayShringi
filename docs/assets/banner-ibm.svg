@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">IBM, 1 repository</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 5.4s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#0f62fe"/>
+  <rect width="5" height="56" fill="#0f62fe"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/jpeg;base64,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"/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">IBM</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">1 repository</text>
+</svg>

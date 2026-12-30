@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">Bazel Contrib, 7 repositories</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 0.6s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#43a047"/>
+  <rect width="5" height="56" fill="#43a047"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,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"/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">Bazel Contrib</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">7 repositories</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">AMD, 1 repository</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 3.0s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#ed1c24"/>
+  <rect width="5" height="56" fill="#ed1c24"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAEjklEQVR4nOyaS0hq3RfAl17xXrjcCsmKsEEPIxwVRQOJLIhIqFEWRI1SGhRBk6BBYA0KR0VhNYgaBWU0KsKCoIGDCHpMFCJs0kyTBNFS/3/bH/vwrYPP8lEN7rd+h41rr72Ph35nv4RkjDEGRN5IMSCBJJAEkkASSAJJIAkkgSSQBJJAEkgCSSAJJIEkkASSQBJIAkkgCSSBJJAEkkASSAJJIAkkgSSQBJJAEkgCSeBfI1CGwVcTCoX4B8hkMvj58yemUwiHwxCLxeDHjx/w69cvTOeFw+GAxcVFrGbF8PAwjIyMYPVjWIHodDqm0WiEYjQaMZ1AKBRiFRUV7Pfv30ytVjOv14tNCbjdbqZSqYR+/f39mGZjY2PiM+JLU1OT8MyzszPsmoLVauX/gZt1MZvNeGtWFCTQbrcnPJzHTqcTm0W4wKKiIrGPXq9nkUgEm4XL5/OxhoYGsU9vby82sZ6eHjGfqRgMBvb6+oq3JMClpLvnMwQWNIW3trYwFFlfX4e1tTWspsVut4PZbIaFhQWQSqXC9DYYDHB3d4ddMnJ9fS0sAZFIBC4uLmB5eRkeHh7g4OBAyB0eHmJXkbm5OQgEAnB6eoopEX4Pvz9v0GSu3N/fM7lcLoyK0dFR1tbWJsQ8lzxFk0cgLxKJhFksFhaNRpnJZEpoe28EJhMIBFhzc7PYfnx8jE0J+Hy+GMbJFDIC896FNzY2IBqNCvHQ0BBMTk7yUMhtbm5itxQUCgVoNBr+x8DMzAx0dXWJI1mr1f7/vQ0mHX/+/IHZ2Vmswu7uLoYiDofjbWpqCqufC5rMhXA4LI4opVKJaWED4G+xrq4u4wjkbbe3t0yhUCS8+dbWVvb4+MiKi4vfXQMxFw+fDdjON5d4nE5nTKFQxAYGBjCVwrePQL6G8TWFV4xGI6bF2O12w8nJCaYTkEgk0NjYCDabDeRyuZCrrKyEvb09KC0txW6fgsvleuvs7ITn52dpgV+Vkby+eHt7G0Pw+/1vq6urwEswGIxhnm8S6eAC+Sefujs7O8KU3t/fh+rqauySM1dXVxjy5QFDaG9vh6enpy+Tl9cU9ng84ubxUTk/P0+ZwvX19fhVwuX3+zFkLy8vOU9hj8fzxpcFbLfZbNgk5vhnX1/f/zCfTCFTOOdjDF/wcfPgU1alUqUcCywWixAvLS1BR0cHNqWlpKQEw6y4ublJPsZI8Bii0+lgcHAQuyZwdHQkw9GPWK1WmJiYEI5U8/PzmM4NNJkttbW1wlvlm0imgyvfEPCN8oP1eyMwnmxGYKbCD9J8dsSTrh8W/gslnvHx8a8fgS6XC9RqtVD0en3G36rT09Pi0eTy8hJqamqENY4fmKuqqrBbWni/YDAI5eXlmIKWlhYME+BHGL7mdXd3g1arxfSHrKysCCMP6/zih3+lUonVrJH8+6b+yivddOayTSYTVlPwer1QVlaG1f+2wO9A+h0PIYEkkASSQBJIAkkgCSSBJJAEkkASSAJJIAkkgSSQBJJAEkgCSSAJJIEkkASSQBJIAkkgCSSBJJAEkkASSAJJ4LcK/GcA/ydXN6UxU70AAAAASUVORK5CYII="/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">AMD</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">1 repository</text>
+</svg>

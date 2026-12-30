@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">Cloud Native Computing Foundation, 25 repositories</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 0.0s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#0086ff"/>
+  <rect width="5" height="56" fill="#0086ff"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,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"/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">Cloud Native Computing Foundation</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">25 repositories</text>
+</svg>

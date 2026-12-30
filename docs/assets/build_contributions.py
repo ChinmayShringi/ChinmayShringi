@@ -1,7 +1,7 @@
-"""Refresh the README wall of contributed repositories and its logo tiles, using an authenticated GitHub CLI.
+"""Refresh the README list of contributed repositories and its company banners, using an authenticated GitHub CLI.
 
-GitHub removes styles and scripts from a README. The tiles are therefore animated SVG files, and
-the text shown when hovering a repository comes from the title attribute of its link.
+GitHub removes styles and scripts from a README. The banners are therefore SVG files, and the text
+shown when hovering a repository comes from the title attribute of its link.
 """
 
 from base64 import b64encode
@@ -22,73 +22,75 @@ README = OUT.parents[1] / "README.md"
 START = "<!-- contributed-repositories:start -->"
 END = "<!-- contributed-repositories:end -->"
 
-# Name, GitHub avatar id for the logo, GitHub owners.
+# Name, banner color, GitHub avatar id for the logo, GitHub owners.
 COMPANIES = (
-    ("Google", 1342004, ("google", "angular", "ChromeDevTools", "cloudspannerecosystem", "dart-lang", "firebase",
+    ("Google", "#4285f4", 1342004, ("google", "angular", "ChromeDevTools", "cloudspannerecosystem", "dart-lang", "firebase",
                          "golang", "google-ai-edge", "google-deepmind", "googleads", "googleapis", "GoogleChrome",
                          "GoogleChromeLabs", "GoogleCloudPlatform", "Kaggle")),
-    ("NVIDIA", 1728152, ("NVIDIA", "ai-dynamo", "NVIDIA-NeMo", "NVlabs", "rapidsai")),
-    ("Amazon Web Services", 2232217, ("aws", "aws-controllers-k8s", "aws-powertools", "aws-samples", "awslabs", "cdklabs")),
-    ("OpenAI", 14957082, ("openai",)),
-    ("Anthropic", 76263028, ("anthropics",)),
-    ("Microsoft", 6154722, ("microsoft",)),
-    ("GitHub", 9919, ("github",)),
-    ("AMD", 430818, ("amd",)),
-    ("IBM", 1459110, ("IBM", "carbon-design-system")),
-    ("Red Hat", 33972111, ("RedHatOfficial", "quay", "redhat-developer")),
-    ("Netflix", 913567, ("Netflix",)),
-    ("Docker", 5429470, ("docker",)),
-    ("LangChain", 126733545, ("langchain-ai",)),
-    ("Rapid7", 1013671, ("rapid7",)),
+    ("NVIDIA", "#76b900", 1728152, ("NVIDIA", "ai-dynamo", "NVIDIA-NeMo", "NVlabs", "rapidsai")),
+    ("Amazon Web Services", "#ff9900", 2232217, ("aws", "aws-controllers-k8s", "aws-powertools", "aws-samples", "awslabs", "cdklabs")),
+    ("OpenAI", "#10a37f", 14957082, ("openai",)),
+    ("Anthropic", "#d97757", 76263028, ("anthropics",)),
+    ("Microsoft", "#00a4ef", 6154722, ("microsoft",)),
+    ("GitHub", "#8b949e", 9919, ("github",)),
+    ("AMD", "#ed1c24", 430818, ("amd",)),
+    ("IBM", "#0f62fe", 1459110, ("IBM", "carbon-design-system")),
+    ("Red Hat", "#ee0000", 33972111, ("RedHatOfficial", "quay", "redhat-developer")),
+    ("Netflix", "#e50914", 913567, ("Netflix",)),
+    ("Docker", "#1d63ed", 5429470, ("docker",)),
+    ("LangChain", "#7fc8ff", 126733545, ("langchain-ai",)),
+    ("Rapid7", "#e85e25", 1013671, ("rapid7",)),
 )
 # CNCF membership follows https://github.com/cncf/landscape/blob/master/landscape.yml
 COMMUNITIES = (
-    ("Cloud Native Computing Foundation", 13455738, (
+    ("Cloud Native Computing Foundation", "#0086ff", 13455738, (
         "cncf", "cedar-policy", "cozystack", "dapr", "falcosecurity", "fluent", "hwameistor", "inspektor-gadget",
         "k8sgpt-ai", "kaito-project", "kubeflow", "kubescape", "open-feature", "oras-project", "oscal-compass",
         "projectcontour", "theupdateframework")),
-    ("NYU Secure Systems Lab", 9352491, ("secure-systems-lab", "Lind-Project")),
-    ("Apache Software Foundation", 47359, ("apache",)),
-    ("OWASP", 155815, ("OWASP",)),
-    ("Bazel Contrib", 91752542, ("bazel-contrib",)),
-    ("OneBusAway", 1428806, ("OneBusAway",)),
-    ("D Language", 565913, ("dlang",)),
-    ("SciML", 21238080, ("SciML",)),
-    ("JuliaAI", 80715868, ("JuliaAI",)),
-    ("dora-rs", 99922143, ("dora-rs",)),
+    ("NYU Secure Systems Lab", "#8900e1", 9352491, ("secure-systems-lab", "Lind-Project")),
+    ("Apache Software Foundation", "#d22128", 47359, ("apache",)),
+    ("OWASP", "#5b8def", 155815, ("OWASP",)),
+    ("Bazel Contrib", "#43a047", 91752542, ("bazel-contrib",)),
+    ("OneBusAway", "#78aa36", 1428806, ("OneBusAway",)),
+    ("D Language", "#b03931", 565913, ("dlang",)),
+    ("SciML", "#9558b2", 21238080, ("SciML",)),
+    ("JuliaAI", "#389826", 80715868, ("JuliaAI",)),
+    ("dora-rs", "#8ab4f8", 99922143, ("dora-rs",)),
 )
 # Team and hackathon projects, which the README describes in its own tables.
 DESCRIBED_ELSEWHERE = {"bblackheart013", "BMG2001nyu", "rahilsinghi", "sariyarizwan", "spotlight-security-ai", "zwangsyc"}
 
 # Repository names that say nothing without their owner.
 GENERIC_NAMES = {"cli", "js-sdk", "js-sdk-contrib", "mcp-server", "openapi", "rust-sdk-contrib", "sidecar", "test", "tools"}
-FULL_WIDTH_FROM = 5  # A group with this many repositories gets a row of its own.
-CARDS_PER_ROW = 3
-GRID = 6  # Table columns. One, two or three cards can share them evenly.
 TOOLTIP_TITLES = 3
+SHOWN = 7  # a longer list shows its repositories with the most stars and opens on a click
 
 QUERY = """query($endCursor: String) { user(login: "%s") { pullRequests(first: 100, after: $endCursor) {
   pageInfo { hasNextPage endCursor }
-  nodes { title state repository { nameWithOwner isPrivate } } } } }""" % ACCOUNT
+  nodes { title state repository { nameWithOwner isPrivate stargazerCount } } } } }""" % ACCOUNT
 
-TILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title">
-  <title id="title">{name}</title>
+# Without a viewBox the banner keeps its height and text size at every width, so it also fits a phone.
+BANNER = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">{name}, {count}</title>
   <style>
-    .corner {{ fill: none; stroke: #6e7681; stroke-width: 2.5; stroke-linecap: round; animation: focus 9s {delay:.2f}s infinite; }}
-    .logo {{ transform-origin: 48px 48px; animation: lift 9s {delay:.2f}s infinite; }}
-    @keyframes focus {{ 0%, 12%, 100% {{ stroke: #6e7681; transform: none; }} 3%, 8% {{ stroke: #f85d7f; transform: translate(var(--x), var(--y)); }} }}
-    @keyframes lift {{ 0%, 12%, 100% {{ transform: none; }} 3%, 8% {{ transform: scale(1.07); }} }}
-    @media (prefers-reduced-motion: reduce) {{ .corner, .logo {{ animation: none; }} }}
+    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .name {{ fill: #f0f6fc; font-size: 19px; font-weight: 600; }}
+    .count {{ fill: #9198a1; font-size: 14px; }}
+    .glow {{ opacity: 0; animation: glow 9s {delay:.1f}s infinite; }}
+    @keyframes glow {{ 0%, 14%, 100% {{ opacity: 0; }} 4%, 8% {{ opacity: 0.2; }} }}
+    @media (max-width: 480px) {{ .count {{ display: none; }} .name {{ font-size: 14px; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .glow {{ animation: none; }} }}
   </style>
-  <clipPath id="round"><rect x="18" y="18" width="60" height="60" rx="13"/></clipPath>
-  <g class="logo" clip-path="url(#round)">
-    <rect x="18" y="18" width="60" height="60" fill="#fff"/>
-    <image x="18" y="18" width="60" height="60" xlink:href="data:{kind};base64,{data}"/>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="{color}"/>
+  <rect width="5" height="56" fill="{color}"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:{kind};base64,{data}"/>
   </g>
-  <path class="corner" style="--x:4px;--y:4px" d="M4 16V8a4 4 0 0 1 4-4h8"/>
-  <path class="corner" style="--x:-4px;--y:4px" d="M80 4h8a4 4 0 0 1 4 4v8"/>
-  <path class="corner" style="--x:-4px;--y:-4px" d="M92 80v8a4 4 0 0 1-4 4h-8"/>
-  <path class="corner" style="--x:4px;--y:-4px" d="M16 92H8a4 4 0 0 1-4-4v-8"/>
+  <text class="name" x="70" y="28" dominant-baseline="central">{name}</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">{count}</text>
 </svg>
 """
 
@@ -114,12 +116,17 @@ def titles_by_repository(pull_requests):
     return dict(titles)
 
 
+def stars_by_repository(pull_requests):
+    return {pull_request["repository"]["nameWithOwner"]: pull_request["repository"]["stargazerCount"]
+            for pull_request in pull_requests}
+
+
 def owner_of(repository):
     return repository.split("/")[0]
 
 
-def tile_name(group):
-    return "logo-" + re.sub(r"[^a-z0-9]+", "-", group.lower()) + ".svg"
+def banner_name(group):
+    return "banner-" + re.sub(r"[^a-z0-9]+", "-", group.lower()) + ".svg"
 
 
 def attribute(lines):
@@ -146,63 +153,74 @@ def chips(repositories):
     return "\n".join(link for _, link in sorted(chip(*item) for item in repositories.items()))
 
 
-def cell(name, owners, repositories, cards_in_row):
-    count = f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
-    query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
-    return f"""<td align="center" valign="top" width="{100 // cards_in_row}%" colspan="{GRID // cards_in_row}">
-<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{escape(name)}: {count}"><img src="./docs/assets/{tile_name(name)}" width="72" alt="{escape(name)} logo"></a>
-<br><b>{escape(name)}</b><br>
-{chips(repositories)}
-</td>"""
+def expandable_chips(repositories, stars):
+    """All repositories, or the best-known ones followed by a "+N more" that opens the rest."""
+    if len(repositories) <= SHOWN + 2:
+        return chips(repositories)
+    known = sorted(repositories, key=lambda repo: (-stars[repo], repo.lower()))[:SHOWN]
+    rest = {repo: titles for repo, titles in repositories.items() if repo not in known}
+    return f"""{chips({repo: repositories[repo] for repo in known})}
+
+<details><summary><b>+{len(rest)} more</b></summary>
+<br>
+
+{chips(rest)}
+
+</details>"""
 
 
-def wall(groups, repositories):
-    """Large groups on rows of their own, then the others side by side. Every row is filled evenly."""
-    found = [(name, owners, {repo: titles for repo, titles in repositories.items() if owner_of(repo) in owners})
-             for name, _, owners in groups]
-    found = sorted((group for group in found if group[2]), key=lambda group: (-len(group[2]), group[0].lower()))
-    large = [group for group in found if len(group[2]) >= FULL_WIDTH_FROM]
-    small = found[len(large):]
-    rows = [[group] for group in large]
-    rows += [small[start:start + CARDS_PER_ROW] for start in range(0, len(small), CARDS_PER_ROW)]
-    cells = ["\n".join(cell(*group, len(row)) for group in row) for row in rows]
-    return "<table>\n" + "\n".join(f"<tr>\n{row}\n</tr>" for row in cells) + "\n</table>"
+def count_text(repositories):
+    return f"{len(repositories)} repositories" if len(repositories) > 1 else "1 repository"
+
+
+def in_groups(groups, repositories):
+    """Each group with its repositories, the largest group first. Groups without any are left out."""
+    found = [(group, {repo: titles for repo, titles in repositories.items() if owner_of(repo) in group[3]})
+             for group in groups]
+    return sorted((item for item in found if item[1]), key=lambda item: (-len(item[1]), item[0][0].lower()))
+
+
+def banners(groups, repositories, stars):
+    blocks = []
+    for (name, _, _, owners), own in in_groups(groups, repositories):
+        query = quote(f"is:pr is:public author:{ACCOUNT} " + " ".join("org:" + owner for owner in owners))
+        label = f"{escape(name)}, {count_text(own)}"
+        blocks.append(f'''<a href="https://github.com/search?type=pullrequests&amp;q={query}" title="{label}"><img src="./docs/assets/{banner_name(name)}" width="100%" height="56" alt="{label}"></a>
+
+{expandable_chips(own, stars)}''')
+    return "\n\n".join(blocks)
 
 
 def render(pull_requests, today):
-    repositories = titles_by_repository(pull_requests)
-    grouped = {owner for _, _, owners in COMPANIES + COMMUNITIES for owner in owners}
+    repositories, stars = titles_by_repository(pull_requests), stars_by_repository(pull_requests)
+    grouped = {owner for _, _, _, owners in COMPANIES + COMMUNITIES for owner in owners}
     others = {repo: titles for repo, titles in repositories.items()
               if owner_of(repo) not in grouped | DESCRIBED_ELSEWHERE}
     merged = sum(pull_request["state"] == "MERGED" for pull_request in pull_requests)
     search = f"https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Apublic+is%3Amerged+author%3A{ACCOUNT}+-user%3A{ACCOUNT}"
-    return f"""<div align="center">
-
-Projects I have sent pull requests to, with <a href="{search}"><b>{merged} merged</b></a> as of {today:%B} {today.day}, {today.year}.
+    return f"""Projects I have sent pull requests to, with <a href="{search}"><b>{merged} merged</b></a> as of {today:%B} {today.day}, {today.year}.
 <br>Hover over a repository to see what I worked on, or click it to open the pull requests.
 
 ### 🏢 Companies
 
-{wall(COMPANIES, repositories)}
+{banners(COMPANIES, repositories, stars)}
 
 ### 🤝 Foundations and communities
 
-{wall(COMMUNITIES, repositories)}
+{banners(COMMUNITIES, repositories, stars)}
 
 ### 📦 More projects
 
-{chips(others)}
-
-</div>"""
+{expandable_chips(others, stars)}"""
 
 
-def write_tiles():
+def write_banners(repositories):
     for groups in (COMPANIES, COMMUNITIES):
-        for index, (name, avatar, _) in enumerate(groups):
-            with urlopen(f"https://avatars.githubusercontent.com/u/{avatar}?s=120&v=4", timeout=20) as response:
+        for index, ((name, color, avatar, _), own) in enumerate(in_groups(groups, repositories)):
+            with urlopen(f"https://avatars.githubusercontent.com/u/{avatar}?s=80&v=4", timeout=20) as response:
                 kind, data = response.headers["Content-Type"], b64encode(response.read()).decode()
-            tile = TILE.format(name=escape(name), kind=kind, data=data, delay=0.6 * index)
-            (OUT / tile_name(name)).write_text(tile, encoding="utf-8")
+            banner = BANNER.format(name=escape(name), count=count_text(own), color=color, kind=kind, data=data, delay=0.6 * index)
+            (OUT / banner_name(name)).write_text(banner, encoding="utf-8")
 
 
 def replace_section(readme, section):
@@ -213,8 +231,9 @@ def replace_section(readme, section):
 
 
 def main():
-    write_tiles()
-    section = render(public_contributions(fetch_pull_requests()), date.today())
+    pull_requests = public_contributions(fetch_pull_requests())
+    write_banners(titles_by_repository(pull_requests))
+    section = render(pull_requests, date.today())
     README.write_text(replace_section(README.read_text(encoding="utf-8"), section), encoding="utf-8")
 
 

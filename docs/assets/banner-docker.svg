@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="56" role="img" aria-labelledby="title">
+  <title id="title">Docker, 1 repository</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .name { fill: #f0f6fc; font-size: 19px; font-weight: 600; }
+    .count { fill: #9198a1; font-size: 14px; }
+    .glow { opacity: 0; animation: glow 9s 4.2s infinite; }
+    @keyframes glow { 0%, 14%, 100% { opacity: 0; } 4%, 8% { opacity: 0.2; } }
+    @media (max-width: 480px) { .count { display: none; } .name { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <clipPath id="round"><rect x="20" y="10" width="36" height="36" rx="8"/></clipPath>
+  <rect width="100%" height="56" fill="#161b22"/>
+  <rect class="glow" width="100%" height="56" fill="#1d63ed"/>
+  <rect width="5" height="56" fill="#1d63ed"/>
+  <g clip-path="url(#round)">
+    <rect x="20" y="10" width="36" height="36" fill="#fff"/>
+    <image x="20" y="10" width="36" height="36" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAAD6ElEQVR4nOybXUxbZRjH3/PRAoey0ja0di0twW6EIuLs0k2ZiQOnjsxEo8HohYuJJiZ6464Ww3TJ7kxMdF4Z0xtjjB/xQufNUrOoxC5Y3UWBikCZa2cHDFbarqXtOT3HUPp0LpJ16zk9nfj83gue///0EH6k583hAOzLxyTyf4KGAYVRGIVRGIVRGIVRGIVRGIVRGIVRGIVRGIVRGIVR+K4QZmGoBb6Qjl86czX+Uzo5xxfWoK7Oo0f82mYjIeR6MhLwj0J9E1ptu6Fjb1fPUb3RDd3G4vl0bP7LxdjZTPpPSSpCfQOLbXjgoXchKSQsisLc5OnZ0PsCn4buDpAkET4Pn0ktQH0TGUISKxcuzvj69p7c1f9GqSPJ1amAfzSXvQKv2oK8sR9GhYSLQm7i3EtLl/1Q1BFJKk4FT9BM073uVwv5tfPfv3BrW+WvYYHP/nz2WXVsK0wFT2TS0clfxtYzl6FTSzj826nVpQAklRCL+Yszvtj851CoJZxK/LEw44NUO6IokBIUdbvXVHT+iy23qH8vitbAKFt4bvK0JPKQaieXjZMSXFsnRWmqn0BIfn0Jxiro9C4Y5QmLYjEe/Q6SLNZWQ6WPhGGaTBYv1Mpwj/1xGOUJpxJhoZCCJIv4pRvfOFff6zAqgNUxYujYA0mecPZ6FEa5LP91LnktXP4SnYe7dh+FI7Joae188MCHkGQLK3L1wpJCE8crm9ADg++5PW/TTDMcrQWj2Xvg8DebN3AK33goslaujEfCH7v6Xivt1UzPwJv27mcWfvctx3/IZRcJKf9dQlFYLwpZOGljUTSr0eohEYbl9Mb7nK4Xrc4jFAXtXShMCJkOvrOjvcdsO7gZW9u6+r2n4GCZ2dAH07+ehLSxTOZ9j4zUvnfSd3yGcohiIeB/PjL9UeXWWoXVSOHNfSE0cfzHM4cWY351tBv5lq6QWLlw3j/azO3ssA7q9Lu0TQZCypfjteUgvGobCVduv2KRrypxe76l1QeFURiFURiFt4nwrR+dqMbtPxWSK8zpHDA2Eq7NoZLwDkPvP38uaxQmy34Y6yxM06zVMQKpMdC01tr5JKQ6CxNCdg8ca+yVbO9+ruozDSWF2/Su7t5XIKkNq9H1et6CpIowIcTtGTNZHoakHgzb4h36hGu1QaGWMMtyg098bbEfgkINGJbbN/ypxXZwi2P1Fi49N2ve/9hnbs8Yq9FBV0fMtuGhp8cttiEoZEHJ+b+l0i/Ev70aH08nZ/lCEmoFoGlNS6vd0LFnp/OpdtP9UDda+L8IXfupKIzCKIzCKIzCKIzCKIzCKIzCKIzCKIzCKIzCKIzCdRD+ewAQGyYI+BK1PgAAAABJRU5ErkJggg=="/>
+  </g>
+  <text class="name" x="70" y="28" dominant-baseline="central">Docker</text>
+  <text class="count" x="100%" dx="-18" y="28" dominant-baseline="central" text-anchor="end">1 repository</text>
+</svg>
